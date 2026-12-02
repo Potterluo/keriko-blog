@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img" aria-label="两条凭据通道汇入同一套 RBAC">
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="360" fill="#F8FAFC"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="50" y="42" font-size="15" font-weight="600" fill="#0F172A">两条凭据通道，一套 RBAC</text>
+    <text x="50" y="66" font-size="11" fill="#64748B">差异只在凭据形态和防伪方式，身份判定在下游归一</text>
+
+    <text x="50" y="100" font-size="12" font-weight="600" fill="#0284C7">Web UI · 浏览器会话</text>
+    <text x="520" y="100" font-size="12" font-weight="600" fill="#6366F1">服务账号 · 统一身份源</text>
+
+    <rect x="50" y="115" width="180" height="54" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="140" y="137" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369A1">浏览器登录</text>
+    <text x="140" y="155" text-anchor="middle" font-size="10.5" fill="#0284C7">OIDC + PKCE</text>
+
+    <path d="M235,142 L259,142" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a1)"/>
+
+    <rect x="270" y="115" width="190" height="54" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="365" y="137" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369A1">ag_session Cookie</text>
+    <text x="365" y="155" text-anchor="middle" font-size="10.5" fill="#0284C7">8h · HMAC 签名</text>
+    <text x="365" y="192" text-anchor="middle" font-size="10.5" fill="#64748B">写操作附 X-CSRF-Token</text>
+
+    <path d="M495,95 L495,205" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="6,4" fill="none"/>
+
+    <rect x="520" y="115" width="180" height="54" rx="10" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="610" y="137" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4338CA">服务账号</text>
+    <text x="610" y="155" text-anchor="middle" font-size="10.5" fill="#6366F1">client_credentials</text>
+
+    <path d="M705,142 L729,142" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a1)"/>
+
+    <rect x="740" y="115" width="210" height="54" rx="10" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="845" y="137" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4338CA">Bearer JWT</text>
+    <text x="845" y="155" text-anchor="middle" font-size="10.5" fill="#6366F1">JWKS 校验</text>
+    <text x="845" y="192" text-anchor="middle" font-size="10.5" fill="#64748B">aud == clientId</text>
+
+    <path d="M365,174 C365,215 470,214 470,234" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a1)"/>
+    <path d="M845,174 C845,215 560,214 560,234" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a1)"/>
+
+    <rect x="350" y="245" width="300" height="58" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="500" y="270" text-anchor="middle" font-size="12.5" font-weight="600" fill="#047857">同一套 RBAC</text>
+    <text x="500" y="289" text-anchor="middle" font-size="10.5" fill="#10B981">viewer · operator · admin</text>
+
+    <text x="500" y="330" text-anchor="middle" font-size="10.5" fill="#64748B">Via 字段：cookie 要 CSRF，bearer 与 pat 免 CSRF</text>
+  </g>
+</svg>

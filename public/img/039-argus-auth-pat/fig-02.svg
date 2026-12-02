@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="三条裸方案的失败点与反推需求">
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="420" fill="#F8FAFC"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="50" y="42" font-size="15" font-weight="600" fill="#0F172A">三条裸路，同一个失败点</text>
+    <text x="50" y="66" font-size="11" fill="#64748B">左边是尝试过的方案，中间是撞上的失败，右边是反推出的需求</text>
+
+    <rect x="50" y="100" width="200" height="70" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="150" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">抠 ag_session Cookie</text>
+    <text x="150" y="147" text-anchor="middle" font-size="10.5" fill="#0284C7">复制开发者工具里的值</text>
+    <path d="M255,135 L269,135" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="280" y="100" width="320" height="70" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="440" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">8h 过期 · HttpOnly · CSRF</text>
+    <text x="440" y="147" text-anchor="middle" font-size="10.5" fill="#F43F5E">浏览器会话当机器凭据用</text>
+    <path d="M605,135 L629,135" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="640" y="100" width="320" height="70" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="800" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">长期且可吊销的机器凭据</text>
+    <text x="800" y="147" text-anchor="middle" font-size="10.5" fill="#10B981">不依赖浏览器会话</text>
+
+    <rect x="50" y="195" width="200" height="70" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="150" y="223" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">让 IdP 签 JWT</text>
+    <text x="150" y="242" text-anchor="middle" font-size="10.5" fill="#0284C7">client_credentials 流程</text>
+    <path d="M255,230 L269,230" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="280" y="195" width="320" height="70" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="440" y="223" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">普通用户没有非交互签发口子</text>
+    <text x="440" y="242" text-anchor="middle" font-size="10.5" fill="#F43F5E">服务账号能走，Agent 走不了</text>
+    <path d="M605,230 L629,230" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="640" y="195" width="320" height="70" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="800" y="223" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">自助创建，不依赖 IdP 授权</text>
+    <text x="800" y="242" text-anchor="middle" font-size="10.5" fill="#10B981">用户自己签发机器凭据</text>
+
+    <rect x="50" y="290" width="200" height="70" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="150" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">签一个不过期 JWT</text>
+    <text x="150" y="337" text-anchor="middle" font-size="10.5" fill="#0284C7">省掉换凭据的动作</text>
+    <path d="M255,325 L269,325" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="280" y="290" width="320" height="70" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="440" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">无法吊销，claims 烤死</text>
+    <text x="440" y="337" text-anchor="middle" font-size="10.5" fill="#F43F5E">Genet 会话 JWT 是反例</text>
+    <path d="M605,325 L629,325" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="640" y="290" width="320" height="70" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="800" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">查库校验，TTL 有上界</text>
+    <text x="800" y="337" text-anchor="middle" font-size="10.5" fill="#10B981">吊销即时生效</text>
+
+    <text x="500" y="392" text-anchor="middle" font-size="10.5" fill="#64748B">右侧三条需求合成一个设计：平台自签、查库、可吊销的 PAT</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-label="FromRequest 按凭据形态分三路">
+  <defs>
+    <marker id="a3" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="460" fill="#F8FAFC"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="50" y="42" font-size="15" font-weight="600" fill="#0F172A">FromRequest 按凭据形态分三路</text>
+    <text x="50" y="66" font-size="11" fill="#64748B">只有 ag_pat_ 前缀进入查库分支，三路最终汇到同一个 RBAC</text>
+
+    <rect x="390" y="95" width="220" height="48" rx="10" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <text x="500" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">收到请求</text>
+
+    <path d="M190,148 C190,170 190,164 190,174" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+    <path d="M485,148 C485,170 485,164 485,174" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+    <path d="M790,148 C790,170 790,164 790,174" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="50" y="185" width="280" height="58" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="190" y="210" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369A1">ag_session Cookie</text>
+    <text x="190" y="230" text-anchor="middle" font-size="10.5" fill="#0284C7">HMAC 验签</text>
+    <text x="190" y="266" text-anchor="middle" font-size="10.5" fill="#64748B">Via: cookie · 要 CSRF</text>
+
+    <rect x="345" y="185" width="280" height="58" rx="10" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="485" y="210" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4338CA">Bearer ag_pat_…</text>
+    <text x="485" y="230" text-anchor="middle" font-size="10.5" fill="#6366F1">前缀分流</text>
+    <text x="485" y="266" text-anchor="middle" font-size="10.5" fill="#64748B">Via: pat · 免 CSRF</text>
+
+    <rect x="650" y="185" width="280" height="58" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="790" y="210" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0369A1">Bearer JWT</text>
+    <text x="790" y="230" text-anchor="middle" font-size="10.5" fill="#0284C7">JWKS 校验</text>
+    <text x="790" y="266" text-anchor="middle" font-size="10.5" fill="#64748B">Via: bearer</text>
+
+    <path d="M485,248 C485,265 485,269 485,279" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="345" y="290" width="280" height="58" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="485" y="315" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">查 api_tokens 表</text>
+    <text x="485" y="335" text-anchor="middle" font-size="10.5" fill="#10B981">role 快照 · D-82 兼容</text>
+
+    <path d="M190,248 C190,330 440,364 440,374" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+    <path d="M485,353 C485,365 500,364 500,374" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+    <path d="M790,248 C790,330 560,364 560,374" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="350" y="385" width="300" height="50" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="500" y="415" text-anchor="middle" font-size="12.5" font-weight="600" fill="#047857">同一套 RBAC</text>
+  </g>
+</svg>
