@@ -185,30 +185,35 @@ python scripts/video-frames.py --bvid BV15z4C6SEHT --part 9 --out .frames/p9 --i
 
 ### 看板娘
 
-站里左下角那只来自 [dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，是 640×360 的 **透明 webm**，不是 Live2D。交互参考 [live2d-widget](https://github.com/stevenjoezhang/live2d-widget)：贴角落、可拖可甩、点一下换动作、双击睡觉。
+站里左下角那只来自 [dsh-pet](https://github.com/PC2005-cloud/dsh-pet)，是 640×360 的 **透明视频**（VP9-alpha webm，Safari 用 HEVC-alpha mov），不是 Live2D。交互参考 [live2d-widget](https://github.com/stevenjoezhang/live2d-widget)：贴角落、可拖可甩、点一下换动作、双击睡觉。画幅、选片、拖拽与抛掷物理、吃白饭玩法的口径都对齐上游（`dsh-pet/src/shared/physics` 与 `dsh-pet/assets/config.jsonc`）。
 
-| 项     | 位置 / 约定                                                                                           |
-| :----- | :---------------------------------------------------------------------------------------------------- |
-| 组件   | `src/components/ui/BlogPet.astro`，挂在 `BaseLayout`，全站生效                                        |
-| 素材   | `public/pet/*.webm`，**109 段全量**，约 53 MB                                                         |
-| 清单   | `public/pet/manifest.json`：`file`、`label`、`kind`、`size`，运行时 fetch                             |
-| 播放   | 两个 `<video>` 双缓冲：一个在播，另一个在后台 `load` 下一段，切换只换 opacity，不改正在播的 src       |
-| 点击   | 用预载好的那段（从全量池子随机抽），所以点下去是瞬间换，不会闪                                        |
-| 双击   | 睡觉：`sleep-in` → 循环 `sleep-loop` → 点一下 `sleep-out` 醒来                                        |
-| 说话   | 气泡 + 表情包（`public/pet/memes/`，27 张，约 75% 概率配图），一起显示一起消失                        |
-| 悬停   | 抬 3px、放大 1.03，并朝鼠标方向倾斜 ±4 度做视线跟随；悬停时按 `S` 睡觉、`Esc` 叫醒                    |
-| 物理   | 拖动记速度，松手后重力 + 撞墙反弹 + 摩擦；挤压动画同一时刻只跑一个                                    |
-| 状态   | `localStorage` 只存位置 `pet:pos`；没有关闭按钮，也不做隐藏                                           |
-| 降级   | Safari 不认 webm 的 alpha，直接不挂载；`prefers-reduced-motion` 下不随机动作；`tablet` 以下不显示     |
-| 画中画 | 视频 `pointer-events-none` + `disablepictureinpicture`，原生控件用 CSS 隐藏，否则悬停会冒出画中画按钮 |
+| 项     | 位置 / 约定                                                                                                                                                                     |
+| :----- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 组件   | `src/components/ui/BlogPet.astro`，挂在 `BaseLayout`，全站生效                                                                                                                  |
+| 素材   | `public/pet/*.webm` **115 段全量**（约 60 MB）；`public/pet/mov/*.mov` 11 段 Safari 子集（约 11 MB）；`public/pet/baifan/*.png` 吃白饭的碗与饭团                                |
+| 清单   | `public/pet/manifest.json`：`file`、`label`、`kind`、`cat`、`slot`、`size`、`mov`，运行时 fetch                                                                                 |
+| 播放   | 两个 `<video>` 双缓冲：一个在播，另一个在后台 `load` 下一段，切换只换 opacity；世代号丢弃迟到的加载                                                                             |
+| 点击   | 只抽 5 段「点击回应」（`kind: tap`），优先用背面预载好的那段                                                                                                                    |
+| 随机链 | 动作播完直接掷下一段：idle 10%，其余按分类权重（小动作 20 / 玩耍 20 / 吃什么 16 / 时节 14 / 文字 10 / 站点限定 10）。「站点限定」是上游当事件或走位、博客里没有对应事件的 19 段 |
+| 双击   | 睡觉：`sleep-in` → 循环 `sleep-loop` → 单击 `sleep-out` 醒来；睡着时拖拽或按 `B` 只说拒绝台词                                                                                   |
+| 说话   | 气泡 + 表情包（`public/pet/memes/`，27 张，约 75% 概率配图）；气泡绝对定位在根节点上方，出现与消失不移动舞台                                                                    |
+| 悬停   | 抬 3px 并朝鼠标方向倾斜 ±3 度，rAF 缓动；按 `S` 睡觉、`Esc` 叫醒、`B` 吃白饭                                                                                                    |
+| 拖拽   | 播「悬空反馈」（`kind: drag`），过阻尼弹簧跟手（K=200、C=30），松手按 150ms 窗口估算初速                                                                                        |
+| 抛掷   | px/s 口径：重力 1400、恢复 0.78、接触面摩擦 2.5/s；法向 <40 px/s 贴住、切向 <15 px/s 判静止；飞行倾斜、落地 Q 弹；撞击 ≥1200 px/s 播「眩晕扶额」                                |
+| 吃白饭 | 悬停按 `B` 触发，再按或 `Esc` 收场；跑到底部 → 期待开饭 → 追饭，吃满 8 份或 60 秒走回原位                                                                                       |
+| 状态   | `localStorage` 只存位置 `pet:pos`；没有关闭按钮，也不做隐藏                                                                                                                     |
+| 降级   | macOS / iOS 的 WebKit 走 `.mov`，只有带 `mov` 的 11 段能播；`prefers-reduced-motion` 下不自动换片；`tablet` 以下不显示                                                          |
+| 画中画 | 视频 `pointer-events-none` + `disablepictureinpicture`，原生控件用 CSS 隐藏，否则悬停会冒出画中画按钮                                                                           |
 
 署名是硬要求：形象许可 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)，作者约定二创作品在公开渠道须附项目地址。页脚一行、角色下方一行、`public/pet/README.md` 完整出处，改素材时都别删。
 
-构图：109 段的包围盒差别很大（218×274 到 628×308），不能写死一个裁切框。组件读 manifest 里的 `cx/cy/bw/bh`，按高度适配（`scale = 252 / bh`）、中心对齐，角色高度恒定，宽道具居中溢出。窗框固定 `w-[240px]` / `h-[252px]`，改窗口尺寸要同步组件里的 `WIN_W` / `WIN_H` 两个常量。
+构图：角色在源片里的大小与站位是固定的（水平中心 x≈320、脚底 y≈332），所以 **所有片段共用同一缩放与锚点**（`SCALE = 252 / 274`），换片时角色不跳。早期版本按每段包围盒缩放，实测 43/109 段与 idle 相比大小差超过 5% 或位置差超过 8px，换片会跳。舞台（命中区）固定 `w-[240px]` / `h-[252px]`，窗口 `overflow: visible`，宽道具外溢到页面上、不挡点击；改窗口尺寸要同步组件里的 `WIN_W` / `WIN_H` 两个常量。
 
-加新动作：从上游取 webm → 放 `public/pet/` → 在 `manifest.json` 加一条（`kind` 决定何时播）→ `README.md` 补一行。素材禁止商用，个人非商业博客可用。
+抛掷为什么要贴住判定：没有它时落地后重力每帧把宠物往下拉、下一帧又被地面弹回，表现为贴地 1px 上下抖，实测能持续一秒以上。
 
-体积注意：首屏只加载 `idle`（约 430 KB），其余按需预载；整个目录约 53 MB，别在构建里再做全量拷贝。
+加新动作：从上游取 webm → 放 `public/pet/` → 在 `manifest.json` 加一条（`kind` 决定何时播，`cat` 决定进哪个分类）→ 要给 Safari 用就再放一份 `mov/` 并写 `mov` 字段 → `README.md` 补一行。素材禁止商用，个人非商业博客可用。
+
+体积注意：首屏只加载 `idle`（约 430 KB），其余按需预载；整个目录约 73 MB，别在构建里再做全量拷贝。
 
 ## 发布前检查
 
