@@ -1,0 +1,106 @@
+<svg viewBox="0 0 1000 620" width="1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="K=1024 块时 KV 传输时间和加速比随命中率变化">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+    .title { font-size: 15px; font-weight: 600; fill: #1E293B; }
+    .h { font-size: 13px; font-weight: 600; fill: #1E293B; }
+    .t { font-size: 12px; fill: #1E293B; }
+    .s { font-size: 11px; fill: #64748B; }
+    .k { font-size: 11px; fill: #1E293B; }
+    .num { font-size: 20px; font-weight: 700; fill: #1E293B; }
+    .axis { stroke: #CBD5E1; stroke-width: 1; }
+    .grid { stroke: #E2E8F0; stroke-width: 1; }
+    .line-m { fill: none; stroke: #0284C7; stroke-width: 2.5; }
+    .line-u { fill: none; stroke: #D97706; stroke-width: 2.5; }
+    .dot-m { fill: #0284C7; }
+    .dot-u { fill: #D97706; }
+    .dash { fill: none; stroke: #64748B; stroke-width: 1; stroke-dasharray: 4 4; }
+  </style>
+  <rect x="0" y="0" width="1000" height="620" fill="#F8FAFC"/>
+  <text x="40" y="34" class="title">K=1024 块（约 0.545 GB）时，命中率如何改写传输时间与加速比</text>
+  <rect x="40" y="58" width="450" height="540" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="60" y="86" class="h">KV 传输时间 (ms)</text>
+  <line x1="86" y1="430.0" x2="462" y2="430.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="434.0" class="s" text-anchor="end">0</text>
+  <line x1="86" y1="349.5" x2="462" y2="349.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="353.5" class="s" text-anchor="end">25</text>
+  <line x1="86" y1="269.0" x2="462" y2="269.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="273.0" class="s" text-anchor="end">50</text>
+  <line x1="86" y1="188.5" x2="462" y2="188.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="192.5" class="s" text-anchor="end">75</text>
+  <line x1="86" y1="108.0" x2="462" y2="108.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="78" y="112.0" class="s" text-anchor="end">100</text>
+  <line x1="86" y1="430" x2="86" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="86" y="450" class="s" text-anchor="middle">0%</text>
+  <line x1="180.0" y1="430" x2="180.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="180.0" y="450" class="s" text-anchor="middle">25%</text>
+  <line x1="274.0" y1="430" x2="274.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="274.0" y="450" class="s" text-anchor="middle">50%</text>
+  <line x1="368.0" y1="430" x2="368.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="368.0" y="450" class="s" text-anchor="middle">75%</text>
+  <line x1="462.0" y1="430" x2="462.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="462.0" y="450" class="s" text-anchor="middle">100%</text>
+  <text x="274.0" y="472" class="s" text-anchor="middle">命中率 h</text>
+  <path d="M 360.2 346.1 L 462.0 346.1 L 462.0 430.0 Z" fill="#D1FAE5" stroke="none" stroke-width="0"/>
+  <line x1="86" y1="346.0692363636364" x2="462" y2="346.0692363636364" stroke="#0284C7" stroke-width="2.5"/>
+  <line x1="86" y1="120.07898233215548" x2="462" y2="430.0" stroke="#D97706" stroke-width="2.5"/>
+  <line x1="360.1741626794258" y1="108" x2="360.1741626794258" y2="430" stroke="#64748B" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="360.1741626794258" cy="346.0692363636364" r="4.5" fill="#1E293B"/>
+  <text x="352.1741626794258" y="334.0692363636364" class="k" text-anchor="end" style="fill:#1E293B;font-size:11px;font-weight:600">平衡点 h* = 72.9%</text>
+  <text x="92" y="336.0692363636364" class="s" style="fill:#0284C7">Mooncake 26.1 ms</text>
+  <line x1="424.40000000000003" y1="399.00789823321554" x2="424.40000000000003" y2="430" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="424.40000000000003" cy="346.0692363636364" r="4" fill="#0284C7"/>
+  <circle cx="424.40000000000003" cy="399.00789823321554" r="4" fill="#D97706"/>
+  <text x="416.40000000000003" y="417.00789823321554" class="k" text-anchor="end" style="fill:#1E293B;font-size:11px;font-weight:600">h=90%</text>
+  <text x="416.40000000000003" y="432.00789823321554" class="s" text-anchor="end" style="fill:#D97706">UCM 9.6 ms</text>
+  <line x1="86" y1="506" x2="112" y2="506" stroke="#0284C7" stroke-width="2.5"/>
+  <text x="118" y="510" class="s">Mooncake：全量 K 块（常数）</text>
+  <line x1="86" y1="530" x2="112" y2="530" stroke="#D97706" stroke-width="2.5"/>
+  <text x="118" y="534" class="s">UCM：只传未命中块 (1−h)·K</text>
+  <text x="86" y="560" class="s" style="fill:#047857">绿色区域：UCM 传输时间更短</text>
+  <rect x="510" y="58" width="450" height="540" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="530" y="86" class="h">传输加速比：Mooncake 时间 / UCM 时间</text>
+  <line x1="556" y1="430.0" x2="932" y2="430.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="548" y="434.0" class="s" text-anchor="end">0</text>
+  <line x1="556" y1="376.3333333333333" x2="932" y2="376.3333333333333" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="548" y="380.3333333333333" class="s" text-anchor="end">1</text>
+  <line x1="556" y1="322.6666666666667" x2="932" y2="322.6666666666667" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="548" y="326.6666666666667" class="s" text-anchor="end">2</text>
+  <line x1="556" y1="269.0" x2="932" y2="269.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="548" y="273.0" class="s" text-anchor="end">3</text>
+  <line x1="556" y1="215.33333333333334" x2="932" y2="215.33333333333334" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="548" y="219.33333333333334" class="s" text-anchor="end">4</text>
+  <line x1="556" y1="161.66666666666669" x2="932" y2="161.66666666666669" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="548" y="165.66666666666669" class="s" text-anchor="end">5</text>
+  <line x1="556" y1="108.0" x2="932" y2="108.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="548" y="112.0" class="s" text-anchor="end">6</text>
+  <line x1="556" y1="430" x2="556" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="556" y="450" class="s" text-anchor="middle">0%</text>
+  <line x1="650.0" y1="430" x2="650.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="650.0" y="450" class="s" text-anchor="middle">25%</text>
+  <line x1="744.0" y1="430" x2="744.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="744.0" y="450" class="s" text-anchor="middle">50%</text>
+  <line x1="838.0" y1="430" x2="838.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="838.0" y="450" class="s" text-anchor="middle">75%</text>
+  <line x1="932.0" y1="430" x2="932.0" y2="435" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="932.0" y="450" class="s" text-anchor="middle">100%</text>
+  <text x="744.0" y="472" class="s" text-anchor="middle">命中率 h</text>
+  <rect x="830.1741626794258" y="108" width="101.82583732057424" height="322" rx="0" fill="#D1FAE5" stroke="none" stroke-width="0"/>
+  <line x1="556" y1="376.3333333333333" x2="932" y2="376.3333333333333" stroke="#64748B" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="928" y="390.3333333333333" class="s" text-anchor="end">1×（打平）</text>
+  <path d="M 830.2 376.3 L 831.0 375.9 L 831.9 375.4 L 832.7 375.0 L 833.6 374.5 L 834.4 374.0 L 835.3 373.5 L 836.1 373.0 L 837.0 372.5 L 837.8 372.0 L 838.7 371.4 L 839.5 370.9 L 840.4 370.4 L 841.2 369.8 L 842.1 369.2 L 842.9 368.6 L 843.8 368.1 L 844.6 367.4 L 845.5 366.8 L 846.3 366.2 L 847.2 365.6 L 848.0 364.9 L 848.9 364.2 L 849.7 363.6 L 850.6 362.9 L 851.4 362.2 L 852.3 361.4 L 853.1 360.7 L 854.0 359.9 L 854.9 359.2 L 855.7 358.4 L 856.6 357.6 L 857.4 356.7 L 858.3 355.9 L 859.1 355.0 L 860.0 354.1 L 860.8 353.2 L 861.7 352.3 L 862.5 351.4 L 863.4 350.4 L 864.2 349.4 L 865.1 348.4 L 865.9 347.3 L 866.8 346.2 L 867.6 345.1 L 868.5 344.0 L 869.3 342.8 L 870.2 341.6 L 871.0 340.4 L 871.9 339.1 L 872.7 337.8 L 873.6 336.5 L 874.4 335.1 L 875.3 333.7 L 876.1 332.2 L 877.0 330.7 L 877.8 329.1 L 878.7 327.5 L 879.5 325.9 L 880.4 324.1 L 881.2 322.4 L 882.1 320.5 L 882.9 318.6 L 883.8 316.7 L 884.6 314.6 L 885.5 312.5 L 886.3 310.3 L 887.2 308.1 L 888.0 305.7 L 888.9 303.2 L 889.7 300.7 L 890.6 298.0 L 891.4 295.3 L 892.3 292.4 L 893.1 289.4 L 894.0 286.2 L 894.8 282.9 L 895.7 279.5 L 896.5 275.9 L 897.4 272.1 L 898.2 268.1 L 899.1 263.9 L 900.0 259.5 L 900.8 254.8 L 901.7 249.9 L 902.5 244.7 L 903.4 239.2 L 904.2 233.4 L 905.1 227.2 L 905.9 220.6 L 906.8 213.5 L 907.6 206.0 L 908.5 197.9 L 909.3 189.1 L 910.2 179.8 L 911.0 169.6 L 911.9 158.6 L 912.7 146.6 L 913.6 133.6 L 914.4 119.2" fill="none" stroke="#D97706" stroke-width="2.5"/>
+  <line x1="830.1741626794258" y1="108" x2="830.1741626794258" y2="430" stroke="#64748B" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="830.1741626794258" cy="376.3333333333333" r="4.5" fill="#1E293B"/>
+  <text x="836.1741626794258" y="364.3333333333333" class="k" style="fill:#1E293B;font-size:11px;font-weight:600">h* 72.9%</text>
+  <line x1="894.4000000000001" y1="284.6634768740031" x2="894.4000000000001" y2="430" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="894.4000000000001" cy="284.6634768740031" r="4.5" fill="#D97706"/>
+  <text x="886.4000000000001" y="272.6634768740031" class="k" text-anchor="end" style="fill:#1E293B;font-size:11.5px;font-weight:600">h=90% → 2.71×</text>
+  <text x="838.1741626794258" y="130" class="s" style="fill:#047857">UCM 更快</text>
+  <text x="564" y="418" class="s" style="fill:#F43F5E">UCM 更慢</text>
+  <text x="530" y="516" class="s">h=95% 时加速比 5.42×，超出坐标上限；h=99% 时 27.1×。</text>
+  <text x="530" y="540" class="s">曲线在 h* 处穿过 1×：左侧 UCM 更慢，右侧 UCM 更快。</text>
+</svg>
