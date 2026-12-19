@@ -150,18 +150,20 @@ $$\max\left(T_{D,prefix}(0.9),\ T_{P,load}+T_{P,compute}(0.1)+T_{P,dump}\right)+
 
 在 `B_M`、`B_U` 固定的纯传输模型里，`K` 同时乘在两边，`T_U/T_M` 和 72.92% 的拐点都不随上下文长度变化。上下文长度改变的是另外两件事：总耗时被等比放大，以及每请求的固定开销被摊薄。
 
-设 UCM 相比 Mooncake 多出的每请求固定开销是 `ΔA`（调度、可见性轮询、delta 探测步、Store 初始化等；若 UCM 的并行加载把 P 计算藏掉，`ΔA` 也可以为负），则：
+两边都有与传输量无关的每请求基础开销，记 Mooncake 为 `A_M`，UCM 为 `A_U`，差值 `ΔA = A_U − A_M`。Mooncake 的基础开销包括 proxy 前置、等 P 的完整 HTTP 回包与延迟释放、D 的入队与调度、首次 peer 的元数据握手、TE 提交与轮询、完成到下一个调度步、1-token forward 与采样等；UCM 的有 Store 查找与可见性轮询、prefix 到 delta 的探测步、多 rank 屏障、尾段 forward 与采样等。两边都不为零，`ΔA` 可正可负：UCM 的并行加载把 P 的计算藏进 D 的前缀加载时，UCM 的可见基础开销可能反而比 Mooncake 小。于是：
 
-$$T_U(h)=K(1-h)t_U+\Delta A,\qquad h^*=72.92\%+\frac{\Delta A}{K\cdot 93.99\ \mu s}$$
+$$T_M(h)=A_M+K t_M,\qquad T_U(h)=A_U+K(1-h)t_U$$
 
-| 块数 K（约合 token） | ΔA=1 ms | ΔA=5 ms | ΔA=10 ms |
-| :------------------- | :------ | :------ | :------- |
-| 128（约 16K）        | 81.2%   | 114.5%  | 156.0%   |
-| 256（约 32K）        | 77.1%   | 93.7%   | 114.5%   |
-| 1024（约 128K）      | 74.0%   | 78.1%   | 83.3%    |
-| 4096（约 512K）      | 73.2%   | 74.2%   | 75.5%    |
+$$h^*=1-\frac{t_M}{t_U}+\frac{A_U-A_M}{K t_U}=72.92\%+\frac{\Delta A}{K\cdot 93.99\ \mu s}$$
 
-换算按每块 128 个 token 估算。K=1024 时，5 ms 的额外固定开销把拐点从 72.9% 推到 78.1%；K=128 时推到 114.5%，意味着无论命中率多高都追不平这 5 ms。长上下文让两次传输的绝对差变得很大，固定开销的占比随之变小；短 prompt 下，UCM 的轮询和步边界开销可能比节省的搬运时间还多。如果 `ΔA` 是负的（并行加载省下的 P 计算超过额外开销），拐点会低于 72.9%。
+| 块数 K（约合 token） | ΔA=+1 ms | ΔA=+5 ms | ΔA=+10 ms |
+| :------------------- | :------- | :------- | :-------- |
+| 128（约 16K）        | 81.2%    | 114.5%   | 156.0%    |
+| 256（约 32K）        | 77.1%    | 93.7%    | 114.5%    |
+| 1024（约 128K）      | 74.0%    | 78.1%    | 83.3%     |
+| 4096（约 512K）      | 73.2%    | 74.2%    | 75.5%     |
+
+表里的 `ΔA` 是 UCM 比 Mooncake 多出的每请求基础开销，即 `A_U − A_M`。换算按每块 128 个 token 估算。K=1024 时，`ΔA=+5 ms` 把拐点从 72.9% 推到 78.1%；K=128 时推到 114.5%，意味着无论命中率多高都追不平这 5 ms。反过来，若 `A_M=10 ms`、`A_U=2 ms`，`ΔA=−8 ms`，K=1024 时拐点降到 `72.9% − 8.3% = 64.6%`。如果两边基础开销相同（例如各 5 ms），`ΔA=0`，拐点仍是 72.9%，只是绝对 TTFT 一起抬高。固定开销的绝对量决定总耗时，差值 `ΔA` 决定谁在命中率门槛上占便宜。长上下文让两次传输的绝对差变得很大，固定开销的占比随之变小；短 prompt 下，Mooncake 和 UCM 各自的基础开销都可能比节省的搬运时间还多。
 
 命中粒度也会随块数变粗。命中按整块计，K 较小时能达到的命中率是离散的：
 
@@ -192,7 +194,7 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
 
 第二处是命中粒度变粗。块越大，能命中的最小单位越大：前缀只匹配半块时，剩下半块仍要重算或整块搬运；100% 之外的部分命中都以块为单位。块大小为 532 KB 时，命中率的一档是 `1/K`，块再大则单块失效造成的浪费和一次性内存突发都更大。源码里 532 KB 的块恰好是这种折中：既能让 RDMA 的启动开销摊薄，又不至于让前缀复用的粒度太粗。
 
-![图 4 左图是固定带宽下，把 UCM 的额外固定开销 ΔA 从 1 ms 加到 10 ms 后，平衡命中率随块数 K 的曲线：K 越小抬得越高，超过 100% 意味着即使全命中也无法追平；右图是示意性块大小模型，UCM 每块固定开销更大，块越小 h* 越高，块越大越接近带宽比极限 51%](/img/040-pd-bandwidth-hit-rate/fig-04.svg)
+![图 4 左图是固定带宽下，把两边的每请求基础开销差 ΔA = A_U − A_M 从 1 ms 加到 10 ms 后，平衡命中率随块数 K 的曲线：K 越小抬得越高，超过 100% 意味着即使全命中也无法追平；右图是示意性块大小模型，UCM 每块固定开销更大，块越小 h* 越高，块越大越接近带宽比极限 51%](/img/040-pd-bandwidth-hit-rate/fig-04.svg)
 
 ## 两条路的优劣
 
@@ -214,7 +216,7 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
 
 ## 交互式算一算
 
-下面的组件把前面的公式做成了可拖动的版本。默认值是实测的 Mooncake 20.9 GB/s、UCM 5.66 GB/s、命中率 90%、K=1024 块、额外固定开销 0 ms；拖动命中率和两条带宽，可以看到时间曲线、盈亏状态和加速比一起变化。勾选“命中块仍需 H2D”会切到 Host Cache 模型，把 30 GB/s 的 H2D 拷贝加进 UCM 曲线；拖动 K 和 ΔA 能看到上下文长度如何摊薄固定开销。
+下面的组件把前面的公式做成了可拖动的版本。默认值是实测的 Mooncake 20.9 GB/s、UCM 5.66 GB/s、命中率 90%、K=1024 块、两边的每请求基础开销都设 0 ms；拖动命中率和两条带宽，可以看到时间曲线、盈亏状态和加速比一起变化。勾选“命中块仍需 H2D”会切到 Host Cache 模型，把 30 GB/s 的 H2D 拷贝加进 UCM 曲线；拖动 K 和 `A_M`、`A_U` 能看到上下文长度如何摊薄基础开销，以及为什么门槛只取决于两者的差值。
 
 <div class="pdbc" data-pd-calculator>
   <div class="pdbc-head">
@@ -247,9 +249,14 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
         <span class="pdbc-hint">只影响绝对耗时与固定开销的摊薄，不改变纯传输拐点。</span>
       </label>
       <label class="pdbc-field">
-        <span class="pdbc-label">UCM 额外固定开销 ΔA <em data-pd-out="fixed">0.0 ms</em></span>
-        <input data-pd-input="fixed" type="range" min="0" max="20" step="0.5" value="0" aria-label="UCM 额外固定开销" />
-        <span class="pdbc-hint">调度、可见性轮询、探测步等每请求开销；这里放 0 到 20 ms 的正开销，并行重叠省下的计算可看作负值。</span>
+        <span class="pdbc-label">Mooncake 每请求基础开销 A_M <em data-pd-out="am">0.0 ms</em></span>
+        <input data-pd-input="am" type="range" min="0" max="20" step="0.5" value="0" aria-label="Mooncake 每请求基础开销" />
+        <span class="pdbc-hint">proxy 前置、等 P 的完整 HTTP 回包与延迟释放、D 调度、元数据与传输提交轮询、下一个调度步、1-token forward 与采样等。</span>
+      </label>
+      <label class="pdbc-field">
+        <span class="pdbc-label">UCM 每请求基础开销 A_U <em data-pd-out="au">0.0 ms</em></span>
+        <input data-pd-input="au" type="range" min="0" max="20" step="0.5" value="0" aria-label="UCM 每请求基础开销" />
+        <span class="pdbc-hint">Store 查找与可见性轮询、prefix 到 delta 的探测步、多 rank 屏障、尾段 forward 与采样等；并行重叠省下的计算可以把它压到比 A_M 小。</span>
       </label>
       <label class="pdbc-check">
         <input type="checkbox" data-pd-input="h2d" aria-label="命中块仍需 H2D 拷贝" />
@@ -258,20 +265,20 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
     </div>
     <div class="pdbc-result">
       <div class="pdbc-legend">
-        <span><i class="pdbc-swatch pdbc-swatch-m"></i>Mooncake：全量 K 块</span>
-        <span><i class="pdbc-swatch pdbc-swatch-u"></i>UCM：未命中块 + ΔA</span>
+        <span><i class="pdbc-swatch pdbc-swatch-m"></i>Mooncake：全量 K 块 + A_M</span>
+        <span><i class="pdbc-swatch pdbc-swatch-u"></i>UCM：未命中块 + A_U</span>
       </div>
       <svg class="pdbc-chart" data-pd-chart viewBox="0 0 640 330" role="img" aria-label="Mooncake 与 UCM 的 KV 传输时间随命中率变化的曲线"></svg>
       <div class="pdbc-cards">
-        <div class="pdbc-card"><span>平衡命中率（含当前 ΔA 与命中层）</span><strong data-pd-out="breakEven">72.9%</strong></div>
-        <div class="pdbc-card"><span>纯传输平衡命中率（ΔA=0）</span><strong data-pd-out="breakEvenPure">72.9%</strong></div>
+        <div class="pdbc-card"><span>平衡命中率（含 A_M、A_U 与命中层）</span><strong data-pd-out="breakEven">72.9%</strong></div>
+        <div class="pdbc-card"><span>纯传输平衡命中率（A_M=A_U=0）</span><strong data-pd-out="breakEvenPure">72.9%</strong></div>
         <div class="pdbc-card"><span>UCM / Mooncake 时间比</span><strong data-pd-out="ratio">0.37×</strong></div>
         <div class="pdbc-card"><span>传输加速比 Mooncake / UCM</span><strong data-pd-out="speedup">2.71×</strong></div>
-        <div class="pdbc-card"><span>UCM 等效总吞吐（不含 ΔA）</span><strong data-pd-out="effective">56.6 GB/s</strong></div>
-        <div class="pdbc-card"><span>K 块传输时间（Mooncake / UCM）</span><strong data-pd-out="times">26.07 / 9.62 ms</strong></div>
+        <div class="pdbc-card"><span>UCM 等效总吞吐（不含基础开销）</span><strong data-pd-out="effective">56.6 GB/s</strong></div>
+        <div class="pdbc-card"><span>K 块总时间（Mooncake / UCM，含基础开销）</span><strong data-pd-out="times">26.07 / 9.62 ms</strong></div>
       </div>
       <p class="pdbc-verdict" data-pd-out="verdict" aria-live="polite"></p>
-      <p class="pdbc-note">模型假设：Mooncake 每次搬全部 K 块；UCM 只搬未命中 (1−h)·K 块；每块 532 KB；两组带宽是端到端有效吞吐，不含 P 计算、调度、采样与代理开销；ΔA 是 UCM 单列出的每请求固定开销。勾选 H2D 后，命中的 hK 块改按 30 GB/s 做 H2D 拷贝。图表为线性坐标，仅反映该模型，不代表实测。</p>
+      <p class="pdbc-note">模型假设：Mooncake 每次搬全部 K 块，耗时 A_M + K·t_M；UCM 只搬未命中 (1−h)·K 块，耗时 A_U + K·(1−h)·t_U；每块 532 KB。A_M、A_U 是两边各自列出的每请求基础开销，平衡拐点只取决于差值 A_U − A_M；把二者设成相同值，绝对时间一起抬高而拐点不变。勾选 H2D 后，命中的 hK 块改按 30 GB/s 做 H2D 拷贝。图表为线性坐标，仅反映该模型，不代表实测。</p>
     </div>
   </div>
 </div>
@@ -520,7 +527,7 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
 
     const BLOCK_MB = 0.532;
     const H2D_GBPS = 30;
-    const DEFAULTS = { hit: 90, moon: 20.9, ucm: 5.66, blocks: 1024, fixed: 0, h2d: false };
+    const DEFAULTS = { hit: 90, moon: 20.9, ucm: 5.66, blocks: 1024, am: 0, au: 0, h2d: false };
 
     const fmt = (value, digits) =>
       new Intl.NumberFormat("zh-CN", {
@@ -548,29 +555,32 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
 
     const compute = (state) => {
       const volumeMb = state.blocks * BLOCK_MB;
-      const tm = volumeMb / state.moon;
-      const tu = volumeMb / state.ucm;
+      const tmBase = volumeMb / state.moon;
+      const tuBase = volumeMb / state.ucm;
       const th = volumeMb / H2D_GBPS;
       const h = state.hit / 100;
-      const ucmPure = state.h2d ? th * h + tu * (1 - h) : tu * (1 - h);
-      const ucmTotal = ucmPure + state.fixed;
-      const denom = state.h2d ? tu - th : tu;
+      const tmTotal = tmBase + state.am;
+      const ucmPure = state.h2d ? th * h + tuBase * (1 - h) : tuBase * (1 - h);
+      const ucmTotal = ucmPure + state.au;
+      const denom = state.h2d ? tuBase - th : tuBase;
+      const numerator = tuBase - tmBase + state.au - state.am;
       let breakEven = Infinity;
-      if (denom > 0) breakEven = (tu + state.fixed - tm) / denom;
-      else if (tu + state.fixed - tm <= 0) breakEven = -Infinity;
-      const breakEvenPure = denom > 0 ? (tu - tm) / denom : tu - tm <= 0 ? -Infinity : Infinity;
+      if (denom > 0) breakEven = numerator / denom;
+      else if (numerator <= 0) breakEven = -Infinity;
+      const breakEvenPure = denom > 0 ? (tuBase - tmBase) / denom : tuBase - tmBase <= 0 ? -Infinity : Infinity;
       return {
         volumeMb,
-        tm,
-        tu,
+        tmBase,
+        tuBase,
+        tmTotal,
         th,
         h,
         ucmPure,
         ucmTotal,
         breakEven,
         breakEvenPure,
-        ratio: ucmTotal / tm,
-        speedup: ucmTotal > 0 ? tm / ucmTotal : Infinity,
+        ratio: ucmTotal / tmTotal,
+        speedup: ucmTotal > 0 ? tmTotal / ucmTotal : Infinity,
         effective: ucmPure > 0 ? volumeMb / ucmPure : Infinity,
       };
     };
@@ -582,7 +592,9 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
       const R = 620;
       const T = 18;
       const B = 282;
-      const topValue = Math.max(data.tm, data.tu + state.fixed, 1e-9);
+      const u0 = state.au + data.tuBase;
+      const u1 = state.au + (state.h2d ? data.th : 0);
+      const topValue = Math.max(data.tmTotal, u0, u1, 1e-9);
       const niceStep = (raw) => {
         const exp = Math.pow(10, Math.floor(Math.log10(raw)));
         const f = raw / exp;
@@ -626,10 +638,8 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
       parts.push(`<text class="pdbc-axis-title" x="${L}" y="${T - 5}" text-anchor="start">传输时间 (ms)</text>`);
 
       parts.push(
-        `<line class="pdbc-line-m" x1="${px(0)}" y1="${n(py(data.tm))}" x2="${px(1)}" y2="${n(py(data.tm))}"/>`,
+        `<line class="pdbc-line-m" x1="${px(0)}" y1="${n(py(data.tmTotal))}" x2="${px(1)}" y2="${n(py(data.tmTotal))}"/>`,
       );
-      const u0 = data.tu + state.fixed;
-      const u1 = (state.h2d ? data.th : 0) + state.fixed;
       parts.push(
         `<line class="pdbc-line-u" x1="${px(0)}" y1="${n(py(u0))}" x2="${px(1)}" y2="${n(py(u1))}"/>`,
       );
@@ -637,11 +647,11 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
       if (data.breakEven > 0 && data.breakEven < 1) {
         const bx = px(data.breakEven);
         parts.push(`<line class="pdbc-dash" x1="${n(bx)}" y1="${T}" x2="${n(bx)}" y2="${B}"/>`);
-        parts.push(`<circle class="pdbc-dot-x" cx="${n(bx)}" cy="${n(py(data.tm))}" r="4"/>`);
+        parts.push(`<circle class="pdbc-dot-x" cx="${n(bx)}" cy="${n(py(data.tmTotal))}" r="4"/>`);
         const labelX = data.breakEven > 0.55 ? bx - 8 : bx + 8;
         const anchor = data.breakEven > 0.55 ? "end" : "start";
         parts.push(
-          `<text class="pdbc-chart-label" x="${n(labelX)}" y="${n(py(data.tm) - 12)}" text-anchor="${anchor}">h* ${fmt(data.breakEven * 100, 1)}%</text>`,
+          `<text class="pdbc-chart-label" x="${n(labelX)}" y="${n(py(data.tmTotal) - 12)}" text-anchor="${anchor}">h* ${fmt(data.breakEven * 100, 1)}%</text>`,
         );
       } else if (data.breakEven <= 0) {
         parts.push(`<text class="pdbc-chart-sub" x="${L + 8}" y="${T + 16}">UCM 全程更快</text>`);
@@ -651,7 +661,7 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
 
       const cx = px(data.h);
       parts.push(`<line class="pdbc-dash" x1="${n(cx)}" y1="${T}" x2="${n(cx)}" y2="${B}"/>`);
-      parts.push(`<circle class="pdbc-dot-m" cx="${n(cx)}" cy="${n(py(data.tm))}" r="4.2"/>`);
+      parts.push(`<circle class="pdbc-dot-m" cx="${n(cx)}" cy="${n(py(data.tmTotal))}" r="4.2"/>`);
       parts.push(`<circle class="pdbc-dot-u" cx="${n(cx)}" cy="${n(py(data.ucmTotal))}" r="4.2"/>`);
       const labelAnchor = data.h > 0.72 ? "end" : "start";
       const labelX = data.h > 0.72 ? cx - 8 : cx + 8;
@@ -677,7 +687,8 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
         inputs.moon.value = state.moon;
         inputs.ucm.value = state.ucm;
         inputs.blocks.value = state.blocks;
-        inputs.fixed.value = state.fixed;
+        inputs.am.value = state.am;
+        inputs.au.value = state.au;
         inputs.h2d.checked = state.h2d;
       };
 
@@ -687,7 +698,8 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
         output("moon").textContent = fmt(state.moon, 1) + " GB/s";
         output("ucm").textContent = fmt(state.ucm, 2) + " GB/s";
         output("blocks").textContent = `${state.blocks} 块（约 ${fmt(data.volumeMb, 1)} MB）`;
-        output("fixed").textContent = fmt(state.fixed, 1) + " ms";
+        output("am").textContent = fmt(state.am, 1) + " ms";
+        output("au").textContent = fmt(state.au, 1) + " ms";
         output("breakEven").textContent = fmtBreakEven(data.breakEven);
         output("breakEvenPure").textContent = fmtBreakEven(data.breakEvenPure);
         output("ratio").textContent = fmtRatio(data.ratio);
@@ -695,27 +707,27 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
         output("effective").textContent = Number.isFinite(data.effective)
           ? fmt(data.effective, 1) + " GB/s"
           : "∞";
-        output("times").textContent = `${fmtTime(data.tm)} / ${fmtTime(data.ucmTotal)} ms`;
+        output("times").textContent = `${fmtTime(data.tmTotal)} / ${fmtTime(data.ucmTotal)} ms`;
 
-        const diff = Math.abs(data.tm - data.ucmTotal);
+        const diff = Math.abs(data.tmTotal - data.ucmTotal);
         const hText = fmt(state.hit, 1) + "%";
         let verdict;
-        if (data.ucmTotal <= data.tm) {
+        if (data.ucmTotal <= data.tmTotal) {
           if (Math.abs(data.ratio - 1) < 0.004) {
-            verdict = `当前 h=${hText}：UCM ${fmtTime(data.ucmTotal)} ms，Mooncake ${fmtTime(data.tm)} ms，基本持平（UCM / Mooncake = ${fmtRatio(data.ratio)}）。`;
+            verdict = `当前 h=${hText}：UCM ${fmtTime(data.ucmTotal)} ms，Mooncake ${fmtTime(data.tmTotal)} ms，基本持平（UCM / Mooncake = ${fmtRatio(data.ratio)}）。`;
           } else {
-            verdict = `当前 h=${hText}：UCM ${fmtTime(data.ucmTotal)} ms，Mooncake ${fmtTime(data.tm)} ms，省 ${fmtTime(diff)} ms（${fmtRatio(data.speedup)} 加速）。`;
+            verdict = `当前 h=${hText}：UCM ${fmtTime(data.ucmTotal)} ms，Mooncake ${fmtTime(data.tmTotal)} ms，省 ${fmtTime(diff)} ms（${fmtRatio(data.speedup)} 加速）。`;
           }
         } else {
           let need;
           if (!Number.isFinite(data.breakEven) || data.breakEven > 1) {
-            need = "按当前模型即使 100% 命中也无法追平，需要降低 ΔA、提高 UCM 带宽，或让命中块留在 D HBM";
+            need = "按当前模型即使 100% 命中也无法追平，需要降低 A_U − A_M、提高 UCM 带宽，或让命中块留在 D HBM";
           } else if (data.breakEven <= 0) {
             need = "检查输入";
           } else {
             need = `按当前模型命中率不低于 ${fmtBreakEven(data.breakEven)} 才能追平`;
           }
-          verdict = `当前 h=${hText}：UCM ${fmtTime(data.ucmTotal)} ms，比 Mooncake 的 ${fmtTime(data.tm)} ms 多 ${fmtTime(diff)} ms；${need}。`;
+          verdict = `当前 h=${hText}：UCM ${fmtTime(data.ucmTotal)} ms，比 Mooncake 的 ${fmtTime(data.tmTotal)} ms 多 ${fmtTime(diff)} ms；${need}。`;
         }
         output("verdict").textContent = verdict;
         drawChart(chart, state, data);
@@ -757,14 +769,14 @@ $$t_M(B)=\alpha_M+\frac{B}{R_M},\qquad t_U(B)=\alpha_U+\frac{B}{R_U},\qquad h^*(
   })();
 </script>
 
-默认值下，组件的结论和上面手算一致：72.92% 的纯传输拐点；90% 命中时 UCM 传输时间为 9.62 ms，Mooncake 为 26.07 ms，2.71 倍加速。把 UCM 带宽拖到 10 GB/s，拐点降到 52.2%；勾选 H2D 后，90% 命中从 2.71 倍缩到几乎打平；把块数 K 拖到 128、ΔA 拖到 5 ms，拐点会升到 114.5%，此时 100% 命中也无法在模型里追平。这些交互值都由同一组公式即时计算，可以拿来对参数做灵敏度检查。
+默认值下，组件的结论和上面手算一致：72.92% 的纯传输拐点；90% 命中时 UCM 传输时间为 9.62 ms，Mooncake 为 26.07 ms，2.71 倍加速。把 UCM 带宽拖到 10 GB/s，拐点降到 52.2%；勾选 H2D 后，90% 命中从 2.71 倍缩到几乎打平。把块数 K 拖到 128，给 UCM 设 `A_U=5 ms`、Mooncake 保持 `A_M=0`，拐点会升到 114.5%，此时 100% 命中也无法在模型里追平；若把 `A_M` 和 `A_U` 都设成 5 ms，绝对时间各多 5 ms，但拐点仍在 72.9%。这些交互值都由同一组公式即时计算，可以拿来对参数做灵敏度检查。
 
 ## 几条可以带走的判断
 
 1. 按“Mooncake 全量拉取、UCM 只搬未命中增量”的口径，纯传输的盈亏平衡命中率是 `1 − 5.66/20.9 = 72.92%`。90% 命中对应 2.71 倍传输加速、省 63.1% 传输时间；80% 只有 1.35 倍；70% 时 UCM 反而慢 10.8%。
 2. Mooncake 的 20.9 GB/s 已到双 100GE 线速的 84%，靠硬件继续提速的空间很小。UCM 的 5.66 GB/s 只用了 PCIe x16 的 19%，瓶颈在 Store 软件路径与 532 KB 粒度的开销。UCM 有效吞吐提到 10 GB/s，拐点降到 52.2%；提到 15 GB/s，降到 28.2%。
 3. 72.92% 只在命中块已经位于 D 的 HBM、无需再搬运时成立。命中块如果停在 D 的 Host Cache，仍要走 30 GB/s 的 H2D，拐点抬到约 89.9%，90% 命中仅约打平，最大加速约 1.44 倍；如果命中只在共享 Store 的 Posix 层，字节没有减少，UCM 单位字节始终慢 3.69 倍。若 Mooncake 的 D 也有本地 APC 命中，两边的传输量同时缩减，这个不对称拐点也不再直接适用。
-4. 上下文长度不改变固定带宽模型下的 72.92%，但固定开销 `ΔA` 让拐点变成 `72.92% + ΔA/(K × 93.99 µs)`。长上下文把 ΔA 摊薄到接近 72.9%，短 prompt 可能把拐点推到 100% 以上；命中还按整块计，K 小时命中率呈离散台阶。
+4. 上下文长度不改变固定带宽模型下的 72.92%，但两边各自的每请求基础开销 `A_M`、`A_U` 让拐点变成 `72.92% + (A_U − A_M)/(K × 93.99 µs)`。Mooncake 的基础开销并不为零，只是决定门槛的是差值；两边相等时拐点不变、绝对时间一起抬高。长上下文把差值摊薄到接近 72.9%，短 prompt 可能把拐点推到 100% 以上；命中还按整块计，K 小时命中率呈离散台阶。
 5. 单块大小会改变有效带宽：`t = α + B/R`，UCM 的每块固定开销 `α_U` 更大，小块对 UCM 更不利，大块能摊薄开销、降低拐点，代价是命中粒度变粗和部分块浪费。这需要用至少两个块大小实测来分离 `α` 与 `R`。
 
 ## 参考资料

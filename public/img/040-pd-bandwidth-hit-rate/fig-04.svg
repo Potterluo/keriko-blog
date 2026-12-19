@@ -21,9 +21,9 @@
     .dash { fill: none; stroke: #64748B; stroke-width: 1; stroke-dasharray: 4 4; }
   </style>
   <rect x="0" y="0" width="1000" height="640" fill="#F8FAFC"/>
-  <text x="40" y="34" class="title">上下文长度摊薄固定开销；块大小改变有效带宽</text>
+  <text x="40" y="34" class="title">上下文长度摊薄基础开销；块大小改变有效带宽</text>
   <rect x="40" y="58" width="450" height="542" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="60" y="86" class="h">A  上下文长度（块数 K）× UCM 额外固定开销 ΔA</text>
+  <text x="60" y="86" class="h">A  上下文长度（块数 K）× 基础开销差 ΔA = A_U − A_M</text>
   <line x1="82" y1="410.0" x2="458" y2="410.0" stroke="#E2E8F0" stroke-width="1"/>
   <text x="74" y="414.0" class="s" text-anchor="end">70%</text>
   <line x1="82" y1="350.4" x2="458" y2="350.4" stroke="#E2E8F0" stroke-width="1"/>
@@ -64,12 +64,12 @@
   <path d="M 179.8 112.0 L 183.5 125.3 L 187.3 137.9 L 191.0 150.0 L 194.8 161.5 L 198.6 172.4 L 202.3 182.9 L 206.1 192.8 L 209.8 202.3 L 213.6 211.3 L 217.4 219.9 L 221.1 228.1 L 224.9 235.8 L 228.6 243.3 L 232.4 250.3 L 236.2 257.1 L 239.9 263.5 L 243.7 269.6 L 247.4 275.4 L 251.2 281.0 L 255.0 286.3 L 258.7 291.3 L 262.5 296.1 L 266.2 300.7 L 270.0 305.0 L 273.8 309.2 L 277.5 313.1 L 281.3 316.9 L 285.0 320.5 L 288.8 323.9 L 292.6 327.2 L 296.3 330.3 L 300.1 333.2 L 303.8 336.0 L 307.6 338.7 L 311.4 341.3 L 315.1 343.7 L 318.9 346.0 L 322.6 348.2 L 326.4 350.3 L 330.2 352.3 L 333.9 354.2 L 337.7 356.0 L 341.4 357.8 L 345.2 359.4 L 349.0 361.0 L 352.7 362.5 L 356.5 363.9 L 360.2 365.3 L 364.0 366.6 L 367.8 367.8 L 371.5 369.0 L 375.3 370.1 L 379.0 371.2 L 382.8 372.2 L 386.6 373.1 L 390.3 374.1 L 394.1 374.9 L 397.8 375.8 L 401.6 376.6 L 405.4 377.3 L 409.1 378.1 L 412.9 378.7 L 416.6 379.4 L 420.4 380.0 L 424.2 380.6 L 427.9 381.2 L 431.7 381.7 L 435.4 382.2 L 439.2 382.7 L 443.0 383.2 L 446.7 383.7 L 450.5 384.1 L 454.2 384.5 L 458.0 384.9" fill="none" stroke="#F43F5E" stroke-width="2.2"/>
   <text x="88" y="544" class="t"></text>
   <line x1="84" y1="478" x2="106" y2="478" stroke="#F59E0B" stroke-width="2.2"/>
-  <text x="112" y="482" class="s">ΔA = 1 ms</text>
+  <text x="112" y="482" class="s">ΔA = +1 ms</text>
   <line x1="84" y1="495" x2="106" y2="495" stroke="#0284C7" stroke-width="2.2"/>
-  <text x="112" y="499" class="s">ΔA = 5 ms</text>
+  <text x="112" y="499" class="s">ΔA = +5 ms</text>
   <line x1="84" y1="512" x2="106" y2="512" stroke="#F43F5E" stroke-width="2.2"/>
-  <text x="112" y="516" class="s">ΔA = 10 ms</text>
-  <text x="242" y="482" class="s">ΔA = UCM 比 Mooncake 多出的每请求固定开销</text>
+  <text x="112" y="516" class="s">ΔA = +10 ms</text>
+  <text x="242" y="482" class="s">ΔA = A_U − A_M（两边每请求基础开销之差）</text>
   <text x="242" y="500" class="k">h* = 72.9% + ΔA / (K · 93.99 µs)</text>
   <text x="242" y="518" class="s">K 越大，固定开销占比越小；K 越小，门槛越高。</text>
   <rect x="510" y="58" width="450" height="542" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
