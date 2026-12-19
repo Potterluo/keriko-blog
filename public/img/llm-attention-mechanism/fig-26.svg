@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">DeepSeek-V4 → V4.1-Flash：从混合稀疏到极致 KV 压缩</title>
+<desc id="desc">两条路线对比：V4 用 CSA+HCA 做百万上下文；V4.1 用 CED+CSA2+FP4 KV+SWA Bounded Replay 再压 4–8 倍</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="760" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >DeepSeek-V4 → V4.1-Flash：从混合稀疏到极致 KV 压缩</text>
+<text x="48" y="76" class="sub" >两条路线对比：V4 用 CSA+HCA 做百万上下文；V4.1 用 CED+CSA2+FP4 KV+SWA Bounded Replay 再压 4–8 倍</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 17</text>
+<text x="48" y="740" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="740" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="108" width="520" height="482" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="72" y="146" class="h" style="fill:#2563EB;font-size:19px">DeepSeek-V4（2026-04）</text>
+<text x="72" y="170" class="sm" >V4-Flash：284B / 13B 激活 · V4-Pro：1.6T / 49B 激活</text>
+<rect x="72" y="190" width="146" height="34" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4"/><text x="145.0" y="210.96" class="b" text-anchor="middle" style="fill:#0D9488;font-size:11px;font-weight:600">SWA  n_win = 128</text>
+<rect x="226" y="190" width="166" height="34" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="309.0" y="210.78" class="b" text-anchor="middle" style="fill:#2563EB;font-size:10.5px;font-weight:600">CSA  m=4 · top-k 512/1024</text>
+<rect x="400" y="190" width="144" height="34" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/><text x="472.0" y="210.96" class="b" text-anchor="middle" style="fill:#D97706;font-size:11px;font-weight:600">HCA  m&#x27; = 128</text>
+<text x="72" y="254" class="sm" >层间：前 2 层纯 SWA（Flash）/ HCA（Pro），之后 CSA 与 HCA 交错</text>
+<rect x="72" y="274" width="472" height="32" rx="8" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="86" y="295" class="sm" style="fill:#2563EB;font-weight:700">KV 精度</text>
+<text x="180" y="295" class="sm" style="fill:#0F172A">RoPE 维度 BF16 + 其余 FP8</text>
+<rect x="72" y="314" width="472" height="32" rx="8" fill="#FFFBEB" stroke="#FFFBEB" stroke-width="1.5"/>
+<text x="86" y="335" class="sm" style="fill:#D97706;font-weight:700">Indexer</text>
+<text x="180" y="335" class="sm" style="fill:#0F172A">FP4（QAT）</text>
+<rect x="72" y="354" width="472" height="32" rx="8" fill="#F0FDFA" stroke="#F0FDFA" stroke-width="1.5"/>
+<text x="86" y="375" class="sm" style="fill:#0D9488;font-weight:700">路由专家</text>
+<text x="180" y="375" class="sm" style="fill:#0F172A">FP4 权重（QAT）</text>
+<rect x="72" y="414" width="472" height="152" rx="12" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="90" y="444" class="h2" style="fill:#2563EB">1M 上下文 vs DeepSeek-V3.2</text>
+<text x="90" y="484" class="sm" >单 token FLOPs</text>
+<text x="90" y="514" class="sm" >KV Cache</text>
+<text x="440" y="484" class="h2" text-anchor="end" style="fill:#0F172A">Pro 27%  ·  Flash 10%</text>
+<text x="440" y="514" class="h2" text-anchor="end" style="fill:#0F172A">Pro 10%  ·  Flash 7%</text>
+<text x="90" y="548" class="xs" >以 BF16 GQA-8 为基线：1M 上下文 KV 可降至约 2%</text>
+<rect x="632" y="108" width="520" height="482" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="656" y="146" class="h" style="fill:#7C3AED;font-size:19px">DeepSeek-V4.1-Flash（2026-09）</text>
+<text x="656" y="170" class="sm" >552B backbone + 196B Engram · prefill 8B / decode 16B</text>
+<rect x="656" y="190" width="232" height="34" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/><text x="772.0" y="210.96" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:11px;font-weight:600">CED：20 encoder + 20 decoder</text>
+<rect x="896" y="190" width="232" height="34" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="1012.0" y="210.96" class="b" text-anchor="middle" style="fill:#2563EB;font-size:11px;font-weight:600">CSA2：Full / Reindex / Reuse</text>
+<rect x="656" y="232" width="232" height="34" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.4"/><text x="772.0" y="252.96" class="b" text-anchor="middle" style="fill:#E11D48;font-size:11px;font-weight:600">FP4 main KV（890 B/token）</text>
+<rect x="896" y="232" width="232" height="34" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/><text x="1012.0" y="252.96" class="b" text-anchor="middle" style="fill:#D97706;font-size:11px;font-weight:600">SWA Bounded Replay</text>
+<text x="656" y="292" class="sm" >CED：decoder global KV 投影自 encoder 最后一层，prefill 只算前一半层</text>
+<rect x="656" y="312" width="472" height="40" rx="8" fill="#FFF1F2" stroke="#FFF1F2" stroke-width="1.5"/>
+<text x="670" y="337" class="sm" style="fill:#E11D48;font-weight:700">主 KV</text>
+<text x="776" y="337" class="sm" style="fill:#0F172A">FP4（E2M1 + E4M3 scale/16ch）；SWA KV 仍 FP8</text>
+<rect x="656" y="360" width="472" height="40" rx="8" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="670" y="385" class="sm" style="fill:#2563EB;font-weight:700">Global KV</text>
+<text x="776" y="385" class="sm" style="fill:#0F172A">890 bytes/token ≈ V4-Flash 的 1/4</text>
+<rect x="656" y="408" width="472" height="40" rx="8" fill="#F0FDFA" stroke="#F0FDFA" stroke-width="1.5"/>
+<text x="670" y="433" class="sm" style="fill:#0D9488;font-weight:700">Persistent KV</text>
+<text x="776" y="433" class="sm" style="fill:#0F172A">≈ V4-Flash 的 1/8（SWA 不持久化，只保留 global KV）</text>
+<rect x="656" y="456" width="472" height="40" rx="8" fill="#F5F3FF" stroke="#F5F3FF" stroke-width="1.5"/>
+<text x="670" y="481" class="sm" style="fill:#7C3AED;font-weight:700">Decode FLOPs</text>
+<text x="776" y="481" class="sm" style="fill:#0F172A">4K → 1M 仅增加约 1/4（随上下文几乎平坦）</text>
+<text x="656" y="548" class="xs" >CSA2 按组共享 main KV / indexer K / Top-K；层次索引器把后续层搜索域限制在候选池内</text>
+<rect x="48" y="610" width="1104" height="94" rx="12" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1.5"/>
+<text x="68" y="642" class="b" style="fill:#0F172A;font-weight:600">V4 → V4.1 的组合升级：CSA/HCA → 纯 CSA2（跨层复用）+ CED（prefill 减半）+ FP4 主 KV + SWA Bounded Replay（近似重建）</text>
+<text x="68" y="668" class="sm" style="fill:#64748B">代价：SWA 重放与层次索引都是近似；报告提示未测试边界可能退化。收益：KV 降至 1/4、persistent KV 降至 1/8、decode 计算近乎与上下文无关。</text>
+</svg>

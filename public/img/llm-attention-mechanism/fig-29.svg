@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+<title id="title">PagedAttention：逻辑 KV 块 → 块表 → 非连续物理块</title>
+<desc id="desc">借鉴操作系统虚拟内存：按需分配 KV 块，逻辑连续、物理可以分散</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="660" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >PagedAttention：逻辑 KV 块 → 块表 → 非连续物理块</text>
+<text x="48" y="76" class="sub" >借鉴操作系统虚拟内存：按需分配 KV 块，逻辑连续、物理可以分散</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 12</text>
+<text x="48" y="640" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="640" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="108" width="340" height="430" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="68" y="144" class="h2" >请求 A 的逻辑 KV 块</text>
+<text x="68" y="182" class="xs" style="fill:#64748B;font-weight:700">Block 0</text>
+<rect x="68" y="190" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="99" y="216" class="sm" text-anchor="middle" style="fill:#0F172A">Four</text>
+<rect x="138" y="190" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="169" y="216" class="sm" text-anchor="middle" style="fill:#0F172A">score</text>
+<rect x="208" y="190" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="239" y="216" class="sm" text-anchor="middle" style="fill:#0F172A">and</text>
+<rect x="278" y="190" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="309" y="216" class="sm" text-anchor="middle" style="fill:#0F172A">seven</text>
+<text x="68" y="272" class="xs" style="fill:#64748B;font-weight:700">Block 1</text>
+<rect x="68" y="280" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="99" y="306" class="sm" text-anchor="middle" style="fill:#0F172A">years</text>
+<rect x="138" y="280" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="169" y="306" class="sm" text-anchor="middle" style="fill:#0F172A">ago</text>
+<rect x="208" y="280" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="239" y="306" class="sm" text-anchor="middle" style="fill:#0F172A">our</text>
+<rect x="278" y="280" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="309" y="306" class="sm" text-anchor="middle" style="fill:#0F172A">fathers</text>
+<text x="68" y="362" class="xs" style="fill:#64748B;font-weight:700">Block 2</text>
+<rect x="68" y="370" width="62" height="42" rx="7" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="99" y="396" class="sm" text-anchor="middle" style="fill:#0F172A">brought</text>
+<rect x="138" y="370" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="208" y="370" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="278" y="370" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="68" y="452" class="xs" style="fill:#64748B;font-weight:700">Block 3</text>
+<rect x="68" y="460" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="138" y="460" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="208" y="460" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="278" y="460" width="62" height="42" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="420" y="108" width="230" height="430" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="440" y="144" class="h2" >块表（Block Table）</text>
+<rect x="440" y="166" width="190" height="32" rx="6" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="468" y="187" class="xs" text-anchor="middle" style="font-weight:700">逻辑 → 物理</text>
+<text x="588" y="187" class="xs" text-anchor="middle" style="font-weight:700">已填</text>
+<rect x="440" y="206" width="190" height="38" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="500" y="230" class="monos" text-anchor="middle" style="fill:#2563EB;font-weight:700">0 → 7</text>
+<text x="604" y="230" class="sm" text-anchor="middle">4/4</text>
+<rect x="440" y="254" width="190" height="38" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="500" y="278" class="monos" text-anchor="middle" style="fill:#2563EB;font-weight:700">1 → 1</text>
+<text x="604" y="278" class="sm" text-anchor="middle">4/4</text>
+<rect x="440" y="302" width="190" height="38" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="500" y="326" class="monos" text-anchor="middle" style="fill:#2563EB;font-weight:700">2 → 3</text>
+<text x="604" y="326" class="sm" text-anchor="middle">3/4</text>
+<rect x="440" y="350" width="190" height="38" rx="7" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="500" y="374" class="monos" text-anchor="middle" style="fill:#94A3B8;font-weight:700">3 → –</text>
+<text x="604" y="374" class="sm" text-anchor="middle">0/4</text>
+<text x="440" y="430" class="sm" >按需分配，</text>
+<text x="440" y="450" class="sm" >不按最大长度预分配</text>
+<text x="440" y="474" class="xs" style="fill:#0D9488;font-weight:600">Copy-on-Write 共享前缀</text>
+<rect x="690" y="108" width="462" height="430" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="710" y="144" class="h2" >物理 KV 块（GPU HBM，可非连续）</text>
+<rect x="710" y="162" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="720" y="182" class="xs" style="fill:#64748B;font-weight:700">Block 0</text>
+<rect x="816" y="162" width="94" height="98" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="826" y="182" class="xs" style="fill:#2563EB;font-weight:700">Block 1</text>
+<text x="826" y="208" class="sm" style="fill:#0F172A">years</text>
+<text x="826" y="228" class="xs" style="fill:#0F172A">ago our</text>
+<rect x="922" y="162" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="932" y="182" class="xs" style="fill:#64748B;font-weight:700">Block 2</text>
+<rect x="1028" y="162" width="94" height="98" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1038" y="182" class="xs" style="fill:#2563EB;font-weight:700">Block 3</text>
+<text x="1038" y="208" class="sm" style="fill:#0F172A">brought</text>
+<rect x="710" y="280" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="720" y="300" class="xs" style="fill:#64748B;font-weight:700">Block 4</text>
+<rect x="816" y="280" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="826" y="300" class="xs" style="fill:#64748B;font-weight:700">Block 5</text>
+<rect x="922" y="280" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="932" y="300" class="xs" style="fill:#64748B;font-weight:700">Block 6</text>
+<rect x="1028" y="280" width="94" height="98" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="1038" y="300" class="xs" style="fill:#2563EB;font-weight:700">Block 7</text>
+<text x="1038" y="326" class="sm" style="fill:#0F172A">Four</text>
+<text x="1038" y="346" class="xs" style="fill:#0F172A">score and seven</text>
+<rect x="710" y="398" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="720" y="418" class="xs" style="fill:#64748B;font-weight:700">Block 8</text>
+<text x="757" y="456" class="xs" text-anchor="middle">free</text>
+<rect x="816" y="398" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="826" y="418" class="xs" style="fill:#64748B;font-weight:700">Block 9</text>
+<text x="863" y="456" class="xs" text-anchor="middle">free</text>
+<rect x="922" y="398" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="932" y="418" class="xs" style="fill:#64748B;font-weight:700">Block 10</text>
+<text x="969" y="456" class="xs" text-anchor="middle">free</text>
+<rect x="1028" y="398" width="94" height="98" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.1"/>
+<text x="1038" y="418" class="xs" style="fill:#64748B;font-weight:700">Block 11</text>
+<text x="1075" y="456" class="xs" text-anchor="middle">free</text>
+<text x="710" y="524" class="xs" >块 7 / 1 / 3 分别存放请求 A 的 Block 0 / 1 / 2（物理不连续）</text>
+<rect x="48" y="556" width="1104" height="46" rx="10" fill="#F0FDFA" stroke="#F0FDFA" stroke-width="1.5"/>
+<text x="68" y="585" class="b" style="fill:#0F172A;font-weight:600">内存浪费 60–80% → &lt;4%；吞吐 2–4×（vs FasterTransformer / Orca）；块通常 16 或 32 token；共享前缀用 Copy-on-Write。</text>
+</svg>

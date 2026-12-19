@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+<title id="title">RadixAttention：把 KV Cache 组织成前缀树</title>
+<desc id="desc">多个请求共享前缀时复用同一路径；在分叉处为各自的后缀追加节点</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="640" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >RadixAttention：把 KV Cache 组织成前缀树</text>
+<text x="48" y="76" class="sub" >多个请求共享前缀时复用同一路径；在分叉处为各自的后缀追加节点</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 13</text>
+<text x="48" y="620" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="620" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="108" width="800" height="430" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="72" y="286" width="70" height="42" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="107" y="312" class="sm" text-anchor="middle" style="fill:#0F172A;font-weight:700">root</text>
+<path d="M142 307 H182" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<rect x="182" y="258" width="224" height="100" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<text x="202" y="288" class="h2" style="fill:#0D9488">共享前缀节点</text>
+<text x="202" y="312" class="sm" style="fill:#0F172A">system prompt / few-shot 示例</text>
+<text x="202" y="336" class="xs" style="fill:#0D9488">blocks 0..k · 命中率最高</text>
+<path d="M406 292 C435 292, 438 210, 466 210" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="430" y="238" class="xs" style="fill:#2563EB">分叉</text>
+<rect x="466" y="160" width="186" height="88" rx="13" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+<text x="486" y="190" class="h2" style="fill:#2563EB">会话 A</text>
+<text x="486" y="214" class="sm" style="fill:#0F172A">Q: 解释这段代码…</text>
+<text x="486" y="234" class="xs" style="fill:#2563EB">分支后缀 A</text>
+<path d="M652 190 C676 190, 676 168, 700 168" fill="none" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-line)"/>
+<rect x="700" y="142" width="132" height="52" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="766" y="164" class="sm" text-anchor="middle" style="fill:#E11D48;font-weight:700">续写 A1</text>
+<text x="766" y="182" class="xs" text-anchor="middle" style="fill:#E11D48">LRU 叶子</text>
+<path d="M652 224 C676 224, 676 242, 700 242" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<rect x="700" y="218" width="132" height="50" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+<text x="766" y="240" class="sm" text-anchor="middle" style="fill:#16A34A;font-weight:700">续写 A2</text>
+<text x="766" y="258" class="xs" text-anchor="middle" style="fill:#16A34A">命中 ✓</text>
+<path d="M406 326 C435 326, 438 382, 466 382" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+<text x="430" y="372" class="xs" style="fill:#D97706">分叉</text>
+<rect x="466" y="336" width="186" height="88" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+<text x="486" y="366" class="h2" style="fill:#D97706">会话 B</text>
+<text x="486" y="390" class="sm" style="fill:#0F172A">Q: 写一个测试…</text>
+<text x="486" y="410" class="xs" style="fill:#D97706">分支后缀 B</text>
+<path d="M652 380 C676 380, 676 404, 700 404" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<rect x="700" y="376" width="132" height="54" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.4"/>
+<text x="766" y="400" class="sm" text-anchor="middle" style="fill:#16A34A;font-weight:700">续写 B1</text>
+<text x="766" y="420" class="xs" text-anchor="middle" style="fill:#16A34A">命中 ✓</text>
+<rect x="872" y="108" width="280" height="430" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="892" y="144" class="h" style="fill:#0F172A;font-size:16px">RadixAttention 要点</text>
+<circle cx="898" cy="180" r="3" fill="#2563EB" stroke="None" stroke-width="1.5"/>
+<text x="910" y="184" class="sm" style="fill:#0F172A">把 KV Cache 组织为</text>
+<text x="910" y="204" class="sm" style="fill:#0F172A">token 前缀树（trie）</text>
+<circle cx="898" cy="242" r="3" fill="#2563EB" stroke="None" stroke-width="1.5"/>
+<text x="910" y="246" class="sm" style="fill:#0F172A">请求从最长匹配前缀继续</text>
+<text x="910" y="266" class="sm" style="fill:#0F172A">共享节点不重复存</text>
+<circle cx="898" cy="304" r="3" fill="#2563EB" stroke="None" stroke-width="1.5"/>
+<text x="910" y="308" class="sm" style="fill:#0F172A">分叉处追加子节点</text>
+<text x="910" y="328" class="sm" style="fill:#0F172A">共享前段继续复用</text>
+<circle cx="898" cy="366" r="3" fill="#2563EB" stroke="None" stroke-width="1.5"/>
+<text x="910" y="370" class="sm" style="fill:#0F172A">LRU 逐出叶子节点</text>
+<text x="910" y="390" class="sm" style="fill:#0F172A">并发读无需锁竞争</text>
+<circle cx="898" cy="428" r="3" fill="#2563EB" stroke="None" stroke-width="1.5"/>
+<text x="910" y="432" class="sm" style="fill:#2563EB;font-weight:600">SGLang 论文：</text>
+<text x="910" y="452" class="sm" style="fill:#2563EB;font-weight:600">特定负载最高 6.4× 吞吐</text>
+<rect x="48" y="552" width="1104" height="42" rx="10" fill="#F0FDFA" stroke="#F0FDFA" stroke-width="1.5"/>
+<text x="68" y="579" class="b" style="fill:#0F172A;font-weight:600"> Prefix Cache 的本质：相同前缀 → 复用已算好的 KV；共享前缀比例越高、对话轮次越多，收益越明显。</text>
+</svg>

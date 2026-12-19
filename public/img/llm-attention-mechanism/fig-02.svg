@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">一个 Pre-Norm Transformer Block</title>
+<desc id="desc">现代 LLM 的典型堆叠：RMSNorm → Attention → 残差 → RMSNorm → FFN → 残差</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="720" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >一个 Pre-Norm Transformer Block</text>
+<text x="48" y="76" class="sub" >现代 LLM 的典型堆叠：RMSNorm → Attention → 残差 → RMSNorm → FFN → 残差</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 02</text>
+<text x="48" y="700" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="700" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="112" width="340" height="130" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="48" y="112" width="6" height="130" rx="3" fill="#2563EB"/>
+<text x="70" y="142" class="h2" style="fill:#2563EB">Pre-Norm</text>
+<text x="70" y="168" class="sm" style="fill:#334155">先归一化再进子层；</text>
+<text x="70" y="190" class="sm" style="fill:#64748B">残差走恒等路径，</text>
+<text x="70" y="212" class="sm" style="fill:#64748B">训练更稳定、易加深。</text>
+<rect x="48" y="262" width="340" height="130" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="48" y="262" width="6" height="130" rx="3" fill="#0D9488"/>
+<text x="70" y="292" class="h2" style="fill:#0D9488">残差连接</text>
+<text x="70" y="318" class="sm" style="fill:#334155">x = x + F(x)</text>
+<text x="70" y="340" class="sm" style="fill:#64748B">给梯度一条恒等通路，</text>
+<text x="70" y="362" class="sm" style="fill:#64748B">是深层网络可训练的基础。</text>
+<rect x="48" y="412" width="340" height="130" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="48" y="412" width="6" height="130" rx="3" fill="#7C3AED"/>
+<text x="70" y="442" class="h2" style="fill:#7C3AED">堆叠 N 层</text>
+<text x="70" y="468" class="sm" style="fill:#334155">如 LLaMA-2 7B: 32 层</text>
+<text x="70" y="490" class="sm" style="fill:#64748B">DeepSeek-V4-Flash: 43 层</text>
+<text x="70" y="512" class="sm" style="fill:#64748B">DeepSeek-V4-Pro: 61 层</text>
+<rect x="470" y="112" width="320" height="46" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="630" y="141" class="h2" text-anchor="middle">输入表示 h（token 向量）</text>
+<path d="M630 158 L630 180" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="470" y="182" width="320" height="42" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="630" y="209" class="h2" text-anchor="middle" style="fill:#2563EB">RMSNorm</text>
+<path d="M630 224 L630 250" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="470" y="254" width="320" height="64" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="630" y="280" class="h2" text-anchor="middle" style="fill:#7C3AED">Self-Attention</text>
+<text x="630" y="302" class="sm" text-anchor="middle" style="fill:#7C3AED">Q / K / V · RoPE · 多头</text>
+<path d="M630 318 L630 346" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<circle cx="630" cy="362" r="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+<text x="630" y="367" class="h" text-anchor="middle" style="fill:#0F172A;font-size:18px">+</text>
+<text x="606" y="367" class="sm" text-anchor="end">残差相加</text>
+<path d="M790 135 H900 V362 H646" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<text x="910" y="250" class="sm" style="fill:#0D9488;font-weight:700">恒等路径</text>
+<path d="M630 378 L630 402" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="470" y="404" width="320" height="42" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="630" y="431" class="h2" text-anchor="middle" style="fill:#2563EB">RMSNorm</text>
+<path d="M630 446 L630 470" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="470" y="474" width="320" height="64" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="630" y="500" class="h2" text-anchor="middle" style="fill:#0D9488">FFN（SwiGLU）</text>
+<text x="630" y="522" class="sm" text-anchor="middle" style="fill:#0D9488">升维 → 激活 → 降维</text>
+<path d="M630 538 L630 562" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<circle cx="630" cy="578" r="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+<text x="630" y="583" class="h" text-anchor="middle" style="fill:#0F172A;font-size:18px">+</text>
+<text x="606" y="583" class="sm" text-anchor="end">残差相加</text>
+<path d="M630 386 V392 H960 V578 H646" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arr-teal)"/>
+<path d="M630 594 L630 614" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="470" y="616" width="320" height="42" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="630" y="643" class="h2" text-anchor="middle">输出 → 下一层</text>
+<rect x="976" y="112" width="176" height="96" rx="12" fill="#FFFBEB" stroke="#FFFBEB" stroke-width="1.5"/>
+<text x="992" y="142" class="h2" style="fill:#D97706">重复 × N 层</text>
+<text x="992" y="168" class="sm" >Block 结构不变</text>
+<text x="992" y="188" class="sm" >参数逐层独立</text>
+<rect x="48" y="676" width="1104" height="2" rx="1" fill="#E2E8F0"/>
+</svg>

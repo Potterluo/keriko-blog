@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">归一化：LayerNorm / RMSNorm 与 Pre-Norm / Post-Norm</title>
+<desc id="desc">归一化稳定深层网络的数值分布；现代 LLM 多以 Pre-Norm + RMSNorm 为主</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="620" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >归一化：LayerNorm / RMSNorm 与 Pre-Norm / Post-Norm</text>
+<text x="48" y="76" class="sub" >归一化稳定深层网络的数值分布；现代 LLM 多以 Pre-Norm + RMSNorm 为主</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 06</text>
+<text x="48" y="600" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="600" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="108" width="536" height="346" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="70" y="144" class="h" style="fill:#2563EB">LayerNorm vs RMSNorm</text>
+<rect x="70" y="166" width="492" height="76" rx="10" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="88" y="194" class="h2" style="fill:#2563EB">LayerNorm</text>
+<text x="88" y="220" class="mono" style="fill:#0F172A">y = γ · (x − μ) / √(σ² + ε) + β</text>
+<text x="88" y="236" class="xs" >减均值、除标准差，再缩放平移</text>
+<rect x="70" y="252" width="492" height="76" rx="10" fill="#F0FDFA" stroke="#F0FDFA" stroke-width="1.5"/>
+<text x="88" y="280" class="h2" style="fill:#0D9488">RMSNorm</text>
+<text x="88" y="306" class="mono" style="fill:#0F172A">y = γ · x / √(mean(x²) + ε)</text>
+<text x="88" y="322" class="xs" >只做均方根缩放：不减均值、无偏置，计算更省</text>
+<text x="70" y="366" class="sm" >QK-Norm：对 Q、K 做归一化，稳定注意力 logits。</text>
+<text x="70" y="390" class="sm" >DeepSeek-V4 对 Q 和压缩 KV 头做逐头 RMSNorm [42]。</text>
+<rect x="616" y="108" width="536" height="346" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="638" y="144" class="h" style="fill:#7C3AED">Pre-Norm vs Post-Norm</text>
+<rect x="650" y="162" width="230" height="240" rx="12" fill="#F1F5F9" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="765" y="194" class="h2" text-anchor="middle" style="fill:#D97706">Post-Norm</text>
+<rect x="685" y="214" width="160" height="28" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+<text x="765" y="233" class="sm" text-anchor="middle" style="fill:#0F172A;font-weight:600">输入 x</text>
+<path d="M765 242 L765 256" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="685" y="256" width="160" height="28" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+<text x="765" y="275" class="sm" text-anchor="middle" style="fill:#0F172A;font-weight:600">子层 F(·)</text>
+<path d="M765 284 L765 298" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="685" y="298" width="160" height="28" rx="7" fill="#D97706" stroke="#D97706" stroke-width="1.2"/>
+<text x="765" y="317" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-weight:600">残差相加</text>
+<path d="M765 326 L765 340" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="685" y="340" width="160" height="28" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+<text x="765" y="359" class="sm" text-anchor="middle" style="fill:#0F172A;font-weight:600">Norm</text>
+<text x="765" y="414" class="sm" text-anchor="middle" style="fill:#64748B;font-weight:400">早期 Transformer</text>
+<rect x="926" y="162" width="230" height="240" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+<text x="1041" y="194" class="h2" text-anchor="middle" style="fill:#0D9488">Pre-Norm</text>
+<rect x="961" y="214" width="160" height="28" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+<text x="1041" y="233" class="sm" text-anchor="middle" style="fill:#0F172A;font-weight:600">输入 x</text>
+<path d="M1041 242 L1041 256" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="961" y="256" width="160" height="28" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+<text x="1041" y="275" class="sm" text-anchor="middle" style="fill:#0F172A;font-weight:600">Norm</text>
+<path d="M1041 284 L1041 298" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="961" y="298" width="160" height="28" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.2"/>
+<text x="1041" y="317" class="sm" text-anchor="middle" style="fill:#0F172A;font-weight:600">子层 F(·)</text>
+<path d="M1041 326 L1041 340" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="961" y="340" width="160" height="28" rx="7" fill="#0D9488" stroke="#0D9488" stroke-width="1.2"/>
+<text x="1041" y="359" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-weight:600">残差相加</text>
+<text x="1041" y="414" class="sm" text-anchor="middle" style="fill:#0D9488;font-weight:700">现代 LLM 主流 ✓</text>
+<rect x="48" y="480" width="1104" height="50" rx="11" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="68" y="510" class="b" style="fill:#0F172A;font-weight:600">记忆：Pre-Norm = “先洗数据再进层，残差走直线”；RMSNorm 省掉均值与偏置，更省算力。</text>
+</svg>

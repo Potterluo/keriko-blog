@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+<title id="title">缩放点积注意力：一次计算中的形状变化</title>
+<desc id="desc">Q 与所有 K 做点积 → 缩放 → softmax → 对 V 加权求和</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="660" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >缩放点积注意力：一次计算中的形状变化</text>
+<text x="48" y="76" class="sub" >Q 与所有 K 做点积 → 缩放 → softmax → 对 V 加权求和</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 04</text>
+<text x="48" y="640" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="640" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="290" y="102" width="620" height="44" rx="12" fill="#0F172A"/>
+<text x="600" y="131" class="h2" text-anchor="middle" style="fill:#FFFFFF;font-size:16px">Attention(Q, K, V) = softmax( Q · Kᵀ / √d_k ) · V</text>
+<text x="52" y="186" class="label" >Q（当前 token）</text>
+<text x="215" y="186" class="label" >Kᵀ（历史 token）</text>
+<text x="415" y="186" class="label" >Scores（1×N）</text>
+<text x="620" y="186" class="label" >Weights（1×N）</text>
+<text x="830" y="186" class="label" >V（历史内容）</text>
+<text x="1010" y="186" class="label" >Output（1×d_v）</text>
+<rect x="52" y="230" width="29" height="24" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="66.5" y="246" class="monos" text-anchor="middle" style="fill:#7C3AED;font-size:9.5px">0.80</text>
+<rect x="85" y="230" width="29" height="24" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="99.5" y="246" class="monos" text-anchor="middle" style="fill:#7C3AED;font-size:9.5px">-0.30</text>
+<rect x="118" y="230" width="29" height="24" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="132.5" y="246" class="monos" text-anchor="middle" style="fill:#7C3AED;font-size:9.5px">0.50</text>
+<rect x="151" y="230" width="29" height="24" rx="4" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="165.5" y="246" class="monos" text-anchor="middle" style="fill:#7C3AED;font-size:9.5px">0.90</text>
+<rect x="215" y="208" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="228.5" y="223" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.7</text>
+<rect x="246" y="208" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="259.5" y="223" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">-0.1</text>
+<rect x="277" y="208" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="290.5" y="223" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.3</text>
+<rect x="308" y="208" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="321.5" y="223" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.9</text>
+<rect x="339" y="208" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="352.5" y="223" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.5</text>
+<rect x="215" y="233" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="228.5" y="248" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">-0.2</text>
+<rect x="246" y="233" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="259.5" y="248" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.9</text>
+<rect x="277" y="233" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="290.5" y="248" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">-0.1</text>
+<rect x="308" y="233" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="321.5" y="248" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">-0.4</text>
+<rect x="339" y="233" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="352.5" y="248" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.1</text>
+<rect x="215" y="258" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="228.5" y="273" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.6</text>
+<rect x="246" y="258" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="259.5" y="273" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">-0.4</text>
+<rect x="277" y="258" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="290.5" y="273" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.2</text>
+<rect x="308" y="258" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="321.5" y="273" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.7</text>
+<rect x="339" y="258" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="352.5" y="273" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.3</text>
+<rect x="215" y="283" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="228.5" y="298" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.8</text>
+<rect x="246" y="283" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="259.5" y="298" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.2</text>
+<rect x="277" y="283" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="290.5" y="298" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.4</text>
+<rect x="308" y="283" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="321.5" y="298" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.8</text>
+<rect x="339" y="283" width="27" height="21" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="352.5" y="298" class="monos" text-anchor="middle" style="fill:#2563EB;font-size:9.5px">0.6</text>
+<text x="228.5" y="326" class="xs" text-anchor="middle">The</text>
+<text x="259.5" y="326" class="xs" text-anchor="middle">cat</text>
+<text x="290.5" y="326" class="xs" text-anchor="middle">sat</text>
+<text x="321.5" y="326" class="xs" text-anchor="middle">on</text>
+<text x="352.5" y="326" class="xs" text-anchor="middle">the</text>
+<rect x="415" y="254" width="27" height="24" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="428.5" y="271" class="monos" text-anchor="middle" style="fill:#D97706;font-size:10px">0.82</text>
+<rect x="446" y="254" width="27" height="24" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="459.5" y="271" class="monos" text-anchor="middle" style="fill:#D97706;font-size:10px">-0.18</text>
+<rect x="477" y="254" width="27" height="24" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="490.5" y="271" class="monos" text-anchor="middle" style="fill:#D97706;font-size:10px">0.36</text>
+<rect x="508" y="254" width="27" height="24" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="521.5" y="271" class="monos" text-anchor="middle" style="fill:#D97706;font-size:10px">0.98</text>
+<rect x="539" y="254" width="27" height="24" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="552.5" y="271" class="monos" text-anchor="middle" style="fill:#D97706;font-size:10px">0.53</text>
+<rect x="620" y="254" width="27" height="24" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.2"/>
+<text x="633.5" y="271" class="monos" text-anchor="middle" style="fill:#16A34A;font-size:9.5px">25.5</text>
+<rect x="651" y="254" width="27" height="24" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.2"/>
+<text x="664.5" y="271" class="monos" text-anchor="middle" style="fill:#16A34A;font-size:9.5px">9.3</text>
+<rect x="682" y="254" width="27" height="24" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.2"/>
+<text x="695.5" y="271" class="monos" text-anchor="middle" style="fill:#16A34A;font-size:9.5px">16.2</text>
+<rect x="713" y="254" width="27" height="24" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.2"/>
+<text x="726.5" y="271" class="monos" text-anchor="middle" style="fill:#16A34A;font-size:9.5px">29.9</text>
+<rect x="744" y="254" width="27" height="24" rx="4" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.2"/>
+<text x="757.5" y="271" class="monos" text-anchor="middle" style="fill:#16A34A;font-size:9.5px">19.1</text>
+<rect x="830" y="208" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="843.5" y="223" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.3</text>
+<rect x="861" y="208" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="874.5" y="223" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.7</text>
+<rect x="892" y="208" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="905.5" y="223" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.1</text>
+<rect x="923" y="208" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="936.5" y="223" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.5</text>
+<rect x="830" y="233" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="843.5" y="248" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.8</text>
+<rect x="861" y="233" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="874.5" y="248" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.2</text>
+<rect x="892" y="233" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="905.5" y="248" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.6</text>
+<rect x="923" y="233" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="936.5" y="248" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.1</text>
+<rect x="830" y="258" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="843.5" y="273" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.4</text>
+<rect x="861" y="258" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="874.5" y="273" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.5</text>
+<rect x="892" y="258" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="905.5" y="273" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.3</text>
+<rect x="923" y="258" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="936.5" y="273" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.4</text>
+<rect x="830" y="283" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="843.5" y="298" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.9</text>
+<rect x="861" y="283" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="874.5" y="298" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.3</text>
+<rect x="892" y="283" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="905.5" y="298" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.8</text>
+<rect x="923" y="283" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="936.5" y="298" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.7</text>
+<rect x="830" y="308" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="843.5" y="323" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.2</text>
+<rect x="861" y="308" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="874.5" y="323" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.6</text>
+<rect x="892" y="308" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="905.5" y="323" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.4</text>
+<rect x="923" y="308" width="27" height="21" rx="3" fill="#F0FDFA" stroke="#0D9488" stroke-width="1"/>
+<text x="936.5" y="323" class="monos" text-anchor="middle" style="fill:#0D9488;font-size:9.5px">0.3</text>
+<rect x="1010" y="254" width="29" height="24" rx="4" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.4"/>
+<text x="1024.5" y="271" class="monos" text-anchor="middle" style="fill:#0F172A;font-size:10px">0.52</text>
+<rect x="1043" y="254" width="29" height="24" rx="4" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.4"/>
+<text x="1057.5" y="271" class="monos" text-anchor="middle" style="fill:#0F172A;font-size:10px">0.48</text>
+<rect x="1076" y="254" width="29" height="24" rx="4" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.4"/>
+<text x="1090.5" y="271" class="monos" text-anchor="middle" style="fill:#0F172A;font-size:10px">0.45</text>
+<rect x="1109" y="254" width="29" height="24" rx="4" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.4"/>
+<text x="1123.5" y="271" class="monos" text-anchor="middle" style="fill:#0F172A;font-size:10px">0.47</text>
+<path d="M184 264 L205 264" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<path d="M381 264 L405 264" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<path d="M581 266 L610 266" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<text x="596" y="238" class="xs" text-anchor="middle">÷√d_k</text>
+<text x="596" y="252" class="xs" text-anchor="middle">softmax</text>
+<path d="M788 266 L820 266" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<path d="M960 268 L1000 268" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="48" y="414" width="348" height="126" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="68" y="450" class="h2" style="fill:#2563EB">① 缩放 √d_k</text>
+<text x="68" y="480" class="sm" >点积随维度增大而变大；</text>
+<text x="68" y="502" class="sm" >除以 √d_k 防止 softmax 过分饱和。</text>
+<rect x="420" y="414" width="348" height="126" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="440" y="450" class="h2" style="fill:#D97706">② softmax</text>
+<text x="440" y="480" class="sm" >把 N 个分数变成非负、</text>
+<text x="440" y="502" class="sm" >总和为 1 的权重。</text>
+<rect x="792" y="414" width="348" height="126" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="812" y="450" class="h2" style="fill:#0D9488">③ 加权求和</text>
+<text x="812" y="480" class="sm" >输出 = 历史 V 的加权混合，</text>
+<text x="812" y="502" class="sm" >是当前 token 的上下文表示。</text>
+<rect x="48" y="566" width="1104" height="42" rx="10" fill="#F1F5F9" stroke="#F1F5F9" stroke-width="1.5"/>
+<text x="68" y="593" class="b" style="fill:#0F172A;font-weight:600">多头注意力：把 d_model 拆成 h 个头（d_head = d_model / h），每个头独立做一次上述计算，再拼接并通过 W_O 融合。</text>
+</svg>

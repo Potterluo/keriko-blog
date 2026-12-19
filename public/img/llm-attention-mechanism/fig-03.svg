@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+<title id="title">文本如何变成向量：分词 → ID → 嵌入查表</title>
+<desc id="desc">Tokenizer 把文本切成 token；嵌入矩阵按 ID 取行；位置编码再注入顺序</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="640" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >文本如何变成向量：分词 → ID → 嵌入查表</text>
+<text x="48" y="76" class="sub" >Tokenizer 把文本切成 token；嵌入矩阵按 ID 取行；位置编码再注入顺序</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 03</text>
+<text x="48" y="620" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="620" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="112" width="205" height="116" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="66" y="144" class="h2" >人类文本</text>
+<text x="66" y="182" class="h" style="fill:#0F172A;font-size:18px">“我 爱 LLM”</text>
+<path d="M253 170 L295 170" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="307" y="112" width="236" height="116" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="325" y="144" class="h2" >Tokenizer（BPE）</text>
+<text x="325" y="170" class="sm" >按语料频率切分子词</text>
+<text x="325" y="192" class="sm" >高频片段 → 完整 token</text>
+<path d="M543 170 L585 170" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="597" y="112" width="245" height="116" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="615" y="144" class="h2" >Token 序列</text>
+<rect x="615" y="166" width="60" height="32" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/><text x="645.0" y="186.68" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:13px;font-weight:600">我</text>
+<rect x="687" y="166" width="60" height="32" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="717.0" y="186.68" class="b" text-anchor="middle" style="fill:#2563EB;font-size:13px;font-weight:600">爱</text>
+<rect x="759" y="166" width="60" height="32" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4"/><text x="789.0" y="186.68" class="b" text-anchor="middle" style="fill:#0D9488;font-size:13px;font-weight:600">LLM</text>
+<path d="M842 170 L884 170" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="896" y="112" width="256" height="116" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="914" y="144" class="h2" >Token ID</text>
+<text x="914" y="178" class="mono" style="fill:#0F172A;font-size:15px;font-weight:700">id₁      id₂      id₃</text>
+<text x="914" y="204" class="sm" >查表的行号</text>
+<rect x="48" y="286" width="420" height="244" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="68" y="316" class="h2" >嵌入矩阵 E（词表大小 × d_model）</text>
+<rect x="68" y="342" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="121" y="342" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="174" y="342" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="227" y="342" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="280" y="342" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="333" y="342" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="68" y="370" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="121" y="370" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="174" y="370" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="227" y="370" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="280" y="370" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="333" y="370" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="68" y="398" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="121" y="398" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="174" y="398" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="227" y="398" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="280" y="398" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="333" y="398" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="68" y="426" width="48" height="23" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<rect x="121" y="426" width="48" height="23" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<rect x="174" y="426" width="48" height="23" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<rect x="227" y="426" width="48" height="23" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<rect x="280" y="426" width="48" height="23" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<rect x="333" y="426" width="48" height="23" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+<rect x="68" y="454" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="121" y="454" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="174" y="454" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="227" y="454" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="280" y="454" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="333" y="454" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="68" y="482" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="121" y="482" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="174" y="482" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="227" y="482" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="280" y="482" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="333" y="482" width="48" height="23" rx="5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="396" y="377" class="sm" style="fill:#7C3AED;font-weight:600">← id₂ 对应行</text>
+<text x="396" y="407" class="sm" >embedding</text>
+<text x="396" y="427" class="sm" >lookup</text>
+<text x="68" y="514" class="xs" >行数 = 词表大小 V；列数 = d_model；每元素 2 bytes（FP16）</text>
+<path d="M468 408 L512 408" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="524" y="286" width="350" height="244" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="544" y="316" class="h2" >查表得到 3 个 token 向量</text>
+<text x="544" y="366" class="sm" style="fill:#7C3AED;font-weight:700">id₁</text>
+<rect x="590" y="350" width="36" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" opacity="0.9"/>
+<rect x="632" y="350" width="36" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" opacity="0.9"/>
+<rect x="674" y="350" width="36" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" opacity="0.9"/>
+<rect x="716" y="350" width="36" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" opacity="0.9"/>
+<rect x="758" y="350" width="36" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" opacity="0.9"/>
+<rect x="800" y="350" width="36" height="24" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2" opacity="0.9"/>
+<text x="544" y="418" class="sm" style="fill:#2563EB;font-weight:700">id₂</text>
+<rect x="590" y="402" width="36" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" opacity="0.9"/>
+<rect x="632" y="402" width="36" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" opacity="0.9"/>
+<rect x="674" y="402" width="36" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" opacity="0.9"/>
+<rect x="716" y="402" width="36" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" opacity="0.9"/>
+<rect x="758" y="402" width="36" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" opacity="0.9"/>
+<rect x="800" y="402" width="36" height="24" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" opacity="0.9"/>
+<text x="544" y="470" class="sm" style="fill:#0D9488;font-weight:700">id₃</text>
+<rect x="590" y="454" width="36" height="24" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" opacity="0.9"/>
+<rect x="632" y="454" width="36" height="24" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" opacity="0.9"/>
+<rect x="674" y="454" width="36" height="24" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" opacity="0.9"/>
+<rect x="716" y="454" width="36" height="24" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" opacity="0.9"/>
+<rect x="758" y="454" width="36" height="24" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" opacity="0.9"/>
+<rect x="800" y="454" width="36" height="24" rx="5" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.2" opacity="0.9"/>
+<text x="544" y="510" class="xs" >每个向量 d_model 维</text>
+<circle cx="902" cy="408" r="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+<text x="902" y="414" class="h" text-anchor="middle" style="fill:#0F172A;font-size:20px">+</text>
+<rect x="944" y="286" width="208" height="244" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="962" y="316" class="h2" >位置编码</text>
+<text x="962" y="342" class="sm" >Sinusoidal /</text>
+<text x="962" y="364" class="sm" >可学习位置 /</text>
+<text x="962" y="386" class="sm" style="fill:#2563EB;font-weight:600">RoPE（现代主流）</text>
+<path d="M962,436.0 L964,438.1963351662302 L966,440.3707252774914 L968,442.50144454654946 L970,444.5672035307903 L972,446.5473618492925 L974,448.4221344146908 L976,450.1727891192292 L978,451.7818339997895 L980,453.23319201180465 L982,454.5123616657737 L984,455.60656192135156 L986,456.50485989127895 L988,457.19828007917823 L990,457.6798940597461 L992,457.9448897052892 L994,457.9906192669131 L996,457.8166258299543 L998,457.4246478793203 L1000,456.81860192912313 L1002,456.004543390165 L1004,454.99060606627523 L1006,453.78692088403096 L1008,452.40551466788787 L1010,450.86018997212534 L1012,449.16638717028707 L1014,447.3410301800722 L1016,445.40235736514427 L1018,443.3697393034299 L1020,441.2634852427076 L1022,439.1046401773171 L1024,436.9147745735324 L1026,434.71576884459324 L1028,432.52959472884856 L1030,430.37809575540973 L1032,428.28276899082834 L1034,426.2645502475132 L1036,424.34360490001313 L1038,422.53912639926017 L1040,420.86914449795256 L1042,419.35034510322555 L1044,417.99790355658297 L1046,416.8253330069011 L1048,415.84434939151197 L1050,415.06475437443066 L1052,414.49433741136784 L1054,414.1387979200638 L1056,414.00168833358975 L1058,414.0843786056115 L1060,414.3860425222647 L1062,414.90366595741096 L1064,415.6320769887899 L1066,416.56399757415664 L1068,417.69011627107415 L1070,418.9991812737683 L1072,420.47811283745136 L1074,422.1121339668089 L1076,423.88491806285197 L1078,425.77875205289735 L1080,427.7747133737348 L1082,429.85285903962364 L1084,431.99242490601387 L1086,434.1720331380151 L1088,436.36990581065567 L1090,438.56408250671086 L1092,440.73263973793195 L1094,442.8539099972943 L1096,444.90669825356514 L1098,446.87049372504936 L1100,448.7256748165404 L1102,450.45370517181334 L1104,452.0373188827693 L1106,453.4606930046814 L1108,454.7096056538284 L1110,455.7715781078558 L1112,456.63599948904425 L1114,457.2942327846927 L1116,457.739701145294 L1118,457.9679535982413 L1120,457.97670952047497 L1122,457.7658814257144 L1124,457.3375758385919 L1126,456.696072246955 L1128,455.84778034263843 L1130,454.8011759779422 L1132,453.5667164777168" fill="none" stroke="#2563EB" stroke-width="2"/>
+<path d="M962,481.76719567981536 L964,481.95991978566485 L966,481.9931776486641 L968,481.8666369672395 L970,481.58156209405115 L972,481.14080140299865 L974,480.5487588292109 L976,479.811349866382 L978,478.9359424611134 L980,477.9312833948275 L982,476.8074108888184 L984,475.57555430566333 L986,474.24802194914344 L988,472.83807808374127 L990,471.3598104024945 L992,469.82798926742373 L994,468.2579201289579 L996,466.66529059893264 L998,465.0660137051587 L1000,463.47606889370803 L1002,461.9113423675707 L1004,460.3874683569661 L1006,458.91967290728235 L1008,457.5226217454641 L1010,456.2102737449165 L1012,454.99574145305644 L1014,453.8911600750732 L1016,452.9075662229694 L1018,452.0547876413826 L1020,451.34134501200873 L1022,450.7743668177677 L1024,450.35951811735845 L1026,450.10094394186456 L1028,450.00122787897436 L1030,450.06136625862655 L1032,450.2807581980107 L1034,450.65721160538976 L1036,451.1869650827563 L1038,451.86472550847753 L1040,452.68372092441757 L1042,453.6357681991042 L1044,454.7113547908737 L1046,455.89973379404285 L1048,457.1890313184378 L1050,458.5663651293799 L1052,460.01797336271625 L1054,461.5293520288172 L1056,463.08539993164646 L1058,464.67056955492006 L1060,466.2690224077496 L1062,467.8647872776079 L1064,469.441919809405 L1066,470.98466181621404 L1068,472.4775987298656 L1070,473.90581361821773 L1072,475.2550362302112 L1074,476.5117855795006 L1076,477.663504642014 L1078,478.6986858215864 L1080,479.606985930057 L1082,480.37932953298605 L1084,481.00799962839585 L1086,481.48671475250376 L1088,481.810691742032 L1090,481.97669352599365 L1092,481.98306146943634 L1094,481.8297319459741 L1096,481.51823697352137 L1098,481.0516889068764 L1100,480.43474934010067 L1102,479.6735825294125 L1104,478.77579380197585 L1106,477.7503535659858 L1108,476.6075076813149 L1110,475.3586750862682 L1112,474.01633370332615 L1114,472.5938957638681 L1116,471.1055737975896 L1118,469.56623862560394 L1120,467.99127077611297 L1122,466.3964068072537 L1124,464.7975820726111 L1126,463.2107715004323 L1128,461.6518299774249 L1130,460.13633393196915 L1132,458.67942569959484" fill="none" stroke="#0D9488" stroke-width="2"/>
+<text x="962" y="510" class="xs" style="fill:#0F172A">→ 进入 Transformer</text>
+<rect x="48" y="560" width="1104" height="44" rx="11" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="68" y="588" class="b" style="fill:#0F172A;font-weight:600">例：词表 128000 × d_model 4096 × 2 bytes ≈ 1 GB（FP16）；嵌入层权重与输出头是否共享权重因模型而异。</text>
+</svg>

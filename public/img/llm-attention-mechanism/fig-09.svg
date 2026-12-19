@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">注意力 / KV Cache 压缩技术分类（按压缩对象）</title>
+<desc id="desc">先分类，再展开典型方法：类别之间可以组合，但不存在一条“A→B→C”的单线演化</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="760" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >注意力 / KV Cache 压缩技术分类（按压缩对象）</text>
+<text x="48" y="76" class="sub" >先分类，再展开典型方法：类别之间可以组合，但不存在一条“A→B→C”的单线演化</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 16</text>
+<text x="48" y="740" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="740" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="36" y="108" width="264" height="226" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<circle cx="62" cy="136" r="15" fill="#7C3AED" stroke="None" stroke-width="1.5"/>
+<text x="62" y="141" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">A</text>
+<text x="86" y="142" class="h2" style="fill:#7C3AED;font-size:14px">通道压缩</text>
+<text x="52" y="176" class="xs" style="fill:#64748B">压缩对象：每 token 存多少份 K/V、每份多宽</text>
+<line x1="52" y1="188" x2="284" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+<text x="52" y="214" class="sm" style="fill:#0F172A;font-weight:600">MHA · MQA · GQA · MLA</text>
+<text x="52" y="240" class="sm" style="fill:#64748B">共享 KV 头 / 低秩潜向量</text>
+<text x="52" y="266" class="sm" style="fill:#64748B">代价：表征多样性 / 训练协同</text>
+<rect x="320" y="108" width="264" height="226" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="346" cy="136" r="15" fill="#2563EB" stroke="None" stroke-width="1.5"/>
+<text x="346" y="141" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">B</text>
+<text x="370" y="142" class="h2" style="fill:#2563EB;font-size:14px">序列压缩（结构式）</text>
+<text x="336" y="176" class="xs" style="fill:#64748B">压缩对象：每层回看多少 token / 序列长度</text>
+<line x1="336" y1="188" x2="568" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+<text x="336" y="214" class="sm" style="fill:#0F172A;font-weight:600">SWA · 局部-全局 · CSA</text>
+<text x="336" y="240" class="sm" style="fill:#64748B">HCA · CSA2</text>
+<text x="336" y="266" class="sm" style="fill:#64748B">窗口 / token 合并压缩</text>
+<rect x="604" y="108" width="264" height="226" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<circle cx="630" cy="136" r="15" fill="#D97706" stroke="None" stroke-width="1.5"/>
+<text x="630" y="141" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">C</text>
+<text x="654" y="142" class="h2" style="fill:#D97706;font-size:14px">序列稀疏（选择性）</text>
+<text x="620" y="176" class="xs" style="fill:#64748B">压缩对象：每次 query 实际参与计算的条目</text>
+<line x1="620" y1="188" x2="852" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+<text x="620" y="214" class="sm" style="fill:#0F172A;font-weight:600">DSA · CSA top-k</text>
+<text x="620" y="240" class="sm" style="fill:#64748B">MSA2 · sparse attention</text>
+<text x="620" y="266" class="sm" style="fill:#64748B">索引器打分 + Top-k 选择</text>
+<rect x="888" y="108" width="264" height="226" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+<circle cx="914" cy="136" r="15" fill="#16A34A" stroke="None" stroke-width="1.5"/>
+<text x="914" y="141" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">D</text>
+<text x="938" y="142" class="h2" style="fill:#16A34A;font-size:14px">层间复用</text>
+<text x="904" y="176" class="xs" style="fill:#64748B">压缩对象：层与层之间的重复存储与计算</text>
+<line x1="904" y1="188" x2="1136" y2="188" stroke="#E2E8F0" stroke-width="1"/>
+<text x="904" y="214" class="sm" style="fill:#0F172A;font-weight:600">CSA2 Full / Reindex / Reuse</text>
+<text x="904" y="240" class="sm" style="fill:#64748B">IndexCache · YOIO · HySparse</text>
+<text x="904" y="266" class="sm" style="fill:#64748B">共享主 KV / indexer K / Top-K</text>
+<rect x="36" y="360" width="264" height="226" rx="14" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+<circle cx="62" cy="388" r="15" fill="#E11D48" stroke="None" stroke-width="1.5"/>
+<text x="62" y="393" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">E</text>
+<text x="86" y="394" class="h2" style="fill:#E11D48;font-size:14px">精度压缩</text>
+<text x="52" y="428" class="xs" style="fill:#64748B">压缩对象：每个数字用多少 bit</text>
+<line x1="52" y1="440" x2="284" y2="440" stroke="#E2E8F0" stroke-width="1"/>
+<text x="52" y="466" class="sm" style="fill:#0F172A;font-weight:600">FP8 / FP4 · KIVI</text>
+<text x="52" y="492" class="sm" style="fill:#64748B">KVQuant · TurboQuant</text>
+<text x="52" y="518" class="sm" style="fill:#64748B">量化 / 混合精度 / QAT</text>
+<rect x="320" y="360" width="264" height="226" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<circle cx="346" cy="388" r="15" fill="#0D9488" stroke="None" stroke-width="1.5"/>
+<text x="346" y="393" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">F</text>
+<text x="370" y="394" class="h2" style="fill:#0D9488;font-size:14px">固定状态递推</text>
+<text x="336" y="428" class="xs" style="fill:#64748B">压缩对象：能否不保留线性增长的 KV Cache</text>
+<line x1="336" y1="440" x2="568" y2="440" stroke="#E2E8F0" stroke-width="1"/>
+<text x="336" y="466" class="sm" style="fill:#0F172A;font-weight:600">Linear Attention · Mamba</text>
+<text x="336" y="492" class="sm" style="fill:#64748B">Gated DeltaNet · KDA</text>
+<text x="336" y="518" class="sm" style="fill:#64748B">固定状态 / SSM / Delta rule</text>
+<rect x="604" y="360" width="264" height="226" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+<circle cx="630" cy="388" r="15" fill="#475569" stroke="None" stroke-width="1.5"/>
+<text x="630" y="393" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">G</text>
+<text x="654" y="394" class="h2" style="fill:#475569;font-size:14px">运行时 token 淘汰</text>
+<text x="620" y="428" class="xs" style="fill:#64748B">压缩对象：推理时保留哪些 KV 条目</text>
+<line x1="620" y1="440" x2="852" y2="440" stroke="#E2E8F0" stroke-width="1"/>
+<text x="620" y="466" class="sm" style="fill:#0F172A;font-weight:600">H₂O · StreamingLLM</text>
+<text x="620" y="492" class="sm" style="fill:#64748B">SnapKV · PyramidKV</text>
+<text x="620" y="518" class="sm" style="fill:#64748B">重要性评分 + 窗口（见 3.4.2）</text>
+<rect x="888" y="360" width="264" height="226" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="914" cy="388" r="15" fill="#0F172A" stroke="None" stroke-width="1.5"/>
+<text x="914" y="393" class="sm" text-anchor="middle" style="fill:#FFFFFF;font-size:13px;font-weight:800">H</text>
+<text x="938" y="394" class="h2" style="fill:#0F172A;font-size:14px">组合，而非新类别</text>
+<text x="904" y="428" class="xs" style="fill:#64748B">组合示例</text>
+<line x1="904" y1="440" x2="1136" y2="440" stroke="#E2E8F0" stroke-width="1"/>
+<text x="904" y="466" class="sm" style="fill:#0F172A;font-weight:600">CSA = B + C</text>
+<text x="904" y="492" class="sm" style="fill:#64748B">CSA2 = CSA + D</text>
+<text x="904" y="518" class="sm" style="fill:#64748B">V4.1 = CSA2 + E（FP4 KV）</text>
+<rect x="36" y="632" width="1128" height="62" rx="12" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="56" y="660" class="b" style="fill:#0F172A;font-weight:600">记忆口诀：A 少存副本 · B 合起来看 · C 挑着看 · D 层间共享 · E 压小数字 · F 换状态记忆 · G 运行时淘汰。</text>
+<text x="56" y="682" class="sm" style="fill:#64748B">注意：B/C/D 经常组合（CSA = 先压缩再 Top-k；CSA2 = CSA + 跨层复用）；G 是推理时动态丢弃，与架构级 B/C 不同。</text>
+</svg>

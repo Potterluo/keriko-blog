@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">FlashAttention：把 N×N 矩阵切成 SRAM 能容纳的 tile</title>
+<desc id="desc">减少 HBM 读写，而不是减少 FLOPs；数学上与标准注意力完全等价</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="680" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >FlashAttention：把 N×N 矩阵切成 SRAM 能容纳的 tile</text>
+<text x="48" y="76" class="sub" >减少 HBM 读写，而不是减少 FLOPs；数学上与标准注意力完全等价</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 11</text>
+<text x="48" y="660" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="660" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="108" width="330" height="468" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="68" y="144" class="h2" >GPU 存储层次（A100 示意）</text>
+<rect x="68" y="166" width="290" height="96" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="88" y="198" class="h2" style="fill:#7C3AED">SRAM（片上）</text>
+<text x="88" y="224" class="sm" style="fill:#0F172A">20 MB · 19 TB/s</text>
+<text x="88" y="246" class="xs" >小，但非常快</text>
+<rect x="68" y="292" width="290" height="116" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="88" y="326" class="h2" style="fill:#2563EB">HBM（显存）</text>
+<text x="88" y="352" class="sm" style="fill:#0F172A">40 GB · 1.5 TB/s</text>
+<text x="88" y="376" class="xs" >大，但慢 ~12×</text>
+<rect x="68" y="438" width="290" height="92" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.4"/>
+<text x="88" y="470" class="h2" >DRAM（主机内存）</text>
+<text x="88" y="496" class="sm" >&gt; 1 TB · 12.8 GB/s</text>
+<path d="M213 292 L213 266" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)" marker-start="url(#arr-mut)"/>
+<text x="224" y="276" class="xs" >拷贝/读写</text>
+<rect x="404" y="108" width="748" height="204" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="424" y="140" class="h2" style="fill:#E11D48">标准实现：把 N×N 注意力矩阵物化到 HBM</text>
+<rect x="424" y="168" width="96" height="84" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="472.0" y="202" class="h2" text-anchor="middle" style="fill:#0F172A">Q, K, V</text>
+<text x="472.0" y="228" class="sm" text-anchor="middle">N×d</text>
+<path d="M524 210 L552 210" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="556" y="168" width="130" height="84" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.5"/>
+<text x="621.0" y="202" class="h2" text-anchor="middle" style="fill:#E11D48">QKᵀ 矩阵</text>
+<text x="621.0" y="228" class="sm" text-anchor="middle">N×N → HBM</text>
+<path d="M690 210 L718 210" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="722" y="168" width="118" height="84" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<text x="781.0" y="202" class="h2" text-anchor="middle" style="fill:#D97706">读回 softmax</text>
+<text x="781.0" y="228" class="sm" text-anchor="middle">再 × V</text>
+<path d="M844 210 L872 210" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="876" y="168" width="118" height="84" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="935.0" y="202" class="h2" text-anchor="middle" style="fill:#0F172A">输出</text>
+<text x="935.0" y="228" class="sm" text-anchor="middle">写回 HBM</text>
+<text x="1042" y="202" class="h" style="fill:#CBD5E1">→</text>
+<rect x="404" y="330" width="748" height="246" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="424" y="362" class="h2" style="fill:#0D9488">FlashAttention：tile 在 SRAM 内完成，矩阵不落地</text>
+<rect x="424" y="386" width="104" height="118" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="476.0" y="424" class="h2" text-anchor="middle" style="fill:#0F172A">Q, K, V</text>
+<text x="476.0" y="452" class="sm" text-anchor="middle">按 tile 流入</text>
+<path d="M532 445 L558 445" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="562" y="386" width="320" height="118" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+<text x="722.0" y="424" class="h2" text-anchor="middle" style="fill:#7C3AED">SRAM 内循环</text>
+<text x="722.0" y="452" class="sm" text-anchor="middle">Q_tile·K_tileᵀ → 在线 softmax → × V_tile</text>
+<path d="M886 445 L908 445" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-mut)"/>
+<rect x="912" y="386" width="200" height="118" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.5"/>
+<text x="1012.0" y="424" class="h2" text-anchor="middle" style="fill:#0D9488">累加输出</text>
+<text x="1012.0" y="452" class="sm" text-anchor="middle">只写回 O(N) 结果</text>
+<path d="M700 504 C700 540, 740 540, 800 540 C860 540, 900 520, 900 508" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arr-violet)"/>
+<text x="800" y="552" class="xs" text-anchor="middle" style="fill:#7C3AED">tile by tile 循环（不需要存 N×N 矩阵）</text>
+<rect x="48" y="592" width="1104" height="44" rx="10" fill="#FFF1F2" stroke="#FFF1F2" stroke-width="1.5"/>
+<text x="68" y="620" class="b" style="fill:#0F172A;font-weight:600">去伪存真：FlashAttention 减少的是 HBM 访问与中间矩阵显存（O(N²) → O(N)），不减少 O(N²) 的浮点运算；FA2 在 A100 达 50–73% 峰值算力。</text>
+</svg>

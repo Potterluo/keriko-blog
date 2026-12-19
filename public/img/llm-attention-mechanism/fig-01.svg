@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">三条 Transformer 路线：区别在于注意力能看到谁</title>
+<desc id="desc">Encoder-Only / Encoder-Decoder / Decoder-Only —— 现代 LLM 几乎都走 Decoder-Only</desc>
+
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#0F172A" flood-opacity="0.06"/>
+  </filter>
+  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F172A"/></marker><marker id="arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748B"/></marker><marker id="arr-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94A3B8"/></marker><marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D97706"/></marker><marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7C3AED"/></marker><marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E11D48"/></marker><marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16A34A"/></marker><marker id="arr-line" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#CBD5E1"/></marker>
+</defs>
+<style>
+  text { font-family: Inter,'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif; }
+  .title { font-size: 30px; font-weight: 760; fill: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 15px; fill: #64748B; }
+  .h { font-size: 17px; font-weight: 720; fill: #0F172A; }
+  .h2 { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+  .b { font-size: 13.5px; fill: #334155; }
+  .sm { font-size: 12.2px; fill: #64748B; }
+  .xs { font-size: 11px; fill: #94A3B8; }
+  .mono { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 12.5px; fill: #334155; }
+  .monosm { font-family: 'JetBrains Mono','Cascadia Code',Consolas,monospace; font-size: 11px; fill: #64748B; }
+  .label { font-size: 11.5px; font-weight: 750; fill: #64748B; letter-spacing: 1.2px; }
+  .center { text-anchor: middle; }
+</style>
+
+<rect width="1200" height="680" fill="#F8FAFC"/>
+<rect x="0" y="0" width="1200" height="5" fill="#2563EB"/>
+<text x="48" y="48" class="title" >三条 Transformer 路线：区别在于注意力能看到谁</text>
+<text x="48" y="76" class="sub" >Encoder-Only / Encoder-Decoder / Decoder-Only —— 现代 LLM 几乎都走 Decoder-Only</text>
+<text x="1152" y="48" class="label" text-anchor="end">FIG. 01</text>
+<text x="48" y="660" class="xs" >LLM 注意力机制与架构演进 · 统一重绘示意图</text>
+<text x="1152" y="660" class="xs" text-anchor="end">SVG · 概念示意（非按比例）</text>
+<rect x="48" y="108" width="350" height="448" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="70" y="146" class="h" style="fill:#0F172A;font-size:18px;font-weight:760">Encoder-Only</text>
+<text x="70" y="168" class="sm" >BERT 等</text>
+<text x="70" y="192" class="sm" style="fill:#64748B">双向注意力 · 理解 / 分类 / 检索</text>
+<rect x="80" y="258" width="44" height="34" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="102.0" y="279.32" class="b" text-anchor="middle" style="fill:#2563EB;font-size:12px;font-weight:600">t1</text>
+<rect x="136" y="258" width="44" height="34" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="158.0" y="279.32" class="b" text-anchor="middle" style="fill:#2563EB;font-size:12px;font-weight:600">t2</text>
+<rect x="192" y="258" width="44" height="34" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="214.0" y="279.32" class="b" text-anchor="middle" style="fill:#2563EB;font-size:12px;font-weight:600">t3</text>
+<rect x="248" y="258" width="44" height="34" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="270.0" y="279.32" class="b" text-anchor="middle" style="fill:#2563EB;font-size:12px;font-weight:600">t4</text>
+<rect x="304" y="258" width="44" height="34" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"/><text x="326.0" y="279.32" class="b" text-anchor="middle" style="fill:#2563EB;font-size:12px;font-weight:600">t5</text>
+<path d="M80 308 H348" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arr-blue)"/>
+<path d="M348 308 H80" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="223.0" y="340" class="sm" text-anchor="middle" style="fill:#2563EB">每个 token 都能看到全部输入（双向）</text>
+<text x="70" y="438" class="h2" style="fill:#2563EB">双向注意力</text>
+<text x="70" y="462" class="sm" >适合理解类任务；不适合直接做自回归生成。</text>
+<text x="70" y="486" class="sm" >代表：BERT、RoBERTa、ELECTRA</text>
+<rect x="433" y="108" width="350" height="448" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="455" y="146" class="h" style="fill:#0F172A;font-size:18px;font-weight:760">Encoder-Decoder</text>
+<text x="455" y="168" class="sm" >T5 / BART 等</text>
+<text x="455" y="192" class="sm" style="fill:#64748B">编码器双向 + 解码器因果 · 翻译 / 摘要</text>
+<rect x="451" y="228" width="140" height="220" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="521" y="254" class="sm" text-anchor="middle" style="fill:#2563EB;font-weight:700">Encoder</text>
+<rect x="471" y="280" width="42" height="30" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="492.0" y="298.96" class="b" text-anchor="middle" style="fill:#2563EB;font-size:11px;font-weight:600">t1</text>
+<rect x="471" y="328" width="42" height="30" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="492.0" y="346.96" class="b" text-anchor="middle" style="fill:#2563EB;font-size:11px;font-weight:600">t2</text>
+<rect x="471" y="376" width="42" height="30" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/><text x="492.0" y="394.96" class="b" text-anchor="middle" style="fill:#2563EB;font-size:11px;font-weight:600">t3</text>
+<path d="M525 326 H503" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M503 326 H525" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="625" y="228" width="140" height="220" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="695" y="254" class="sm" text-anchor="middle" style="fill:#7C3AED;font-weight:700">Decoder</text>
+<rect x="645" y="280" width="42" height="30" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/><text x="666.0" y="298.96" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:11px;font-weight:600">y1</text>
+<rect x="645" y="328" width="42" height="30" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/><text x="666.0" y="346.96" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:11px;font-weight:600">y2</text>
+<rect x="645" y="376" width="42" height="30" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/><text x="666.0" y="394.96" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:11px;font-weight:600">y3</text>
+<path d="M591 338 L625 338" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+<text x="608" y="328" class="xs" text-anchor="middle" style="fill:#D97706">Cross</text>
+<text x="608.0" y="480" class="sm" text-anchor="middle" style="fill:#64748B">Encoder 双向看输入，Decoder 用因果掩码生成</text>
+<rect x="818" y="108" width="350" height="448" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="840" y="146" class="h" style="fill:#0F172A;font-size:18px;font-weight:760">Decoder-Only</text>
+<text x="840" y="168" class="sm" >GPT / Llama / DeepSeek / Qwen 等</text>
+<text x="840" y="192" class="sm" style="fill:#64748B">因果注意力 · 自回归生成（当前主流）</text>
+<rect x="844" y="258" width="44" height="34" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/><text x="866.0" y="279.32" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:12px;font-weight:600">t1</text>
+<rect x="902" y="258" width="44" height="34" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/><text x="924.0" y="279.32" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:12px;font-weight:600">t2</text>
+<path d="M924 304 L888 304" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-violet)"/>
+<rect x="960" y="258" width="44" height="34" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/><text x="982.0" y="279.32" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:12px;font-weight:600">t3</text>
+<path d="M982 304 L946 304" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-violet)"/>
+<rect x="1018" y="258" width="44" height="34" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/><text x="1040.0" y="279.32" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:12px;font-weight:600">t4</text>
+<path d="M1040 304 L1004 304" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-violet)"/>
+<rect x="1076" y="258" width="44" height="34" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/><text x="1098.0" y="279.32" class="b" text-anchor="middle" style="fill:#7C3AED;font-size:12px;font-weight:600">t5</text>
+<path d="M1098 304 L1062 304" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-violet)"/>
+<text x="993.0" y="334" class="sm" text-anchor="middle" style="fill:#7C3AED">每个 token 只能看自己和左边（j ≤ i）</text>
+<rect x="934" y="366" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="959" y="366" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="984" y="366" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="1009" y="366" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="1034" y="366" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="934" y="391" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="959" y="391" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="984" y="391" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="1009" y="391" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="1034" y="391" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="934" y="416" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="959" y="416" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="984" y="416" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="1009" y="416" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="1034" y="416" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="934" y="441" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="959" y="441" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="984" y="441" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="1009" y="441" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="1034" y="441" width="22" height="22" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="934" y="466" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="959" y="466" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="984" y="466" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="1009" y="466" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<rect x="1034" y="466" width="22" height="22" rx="4" fill="#7C3AED" stroke="#7C3AED" stroke-width="1" opacity="0.85"/>
+<text x="1073" y="426" class="sm" style="fill:#7C3AED;font-weight:700">因果掩码</text>
+<text x="1073" y="448" class="xs" >下三角 = 可见</text>
+<text x="1073" y="466" class="xs" >上三角 = 遮住</text>
+<text x="993.0" y="516" class="sm" text-anchor="middle" style="fill:#64748B">训练时并行计算 + 掩码；推理时逐 token 生成</text>
+<rect x="48" y="582" width="1104" height="50" rx="12" fill="#EFF6FF" stroke="#EFF6FF" stroke-width="1.5"/>
+<text x="68" y="613" class="b" style="fill:#0F172A;font-weight:600">一句话：Decoder-Only 把输入输出拼成一个序列，用因果掩码统一控制可见范围——结构简单，也最适合规模化预训练。</text>
+</svg>
