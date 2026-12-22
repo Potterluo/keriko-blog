@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" width="1000" height="610" role="img" aria-label="真实集群暴露的问题、根因与修法">
+  <defs>
+    <marker id="a5" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="610" fill="#F8FAFC"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="40" y="38" font-size="15" font-weight="600" fill="#0F172A">真实集群暴露的问题和修法</text>
+    <text x="40" y="60" font-size="11" fill="#64748B">左栏是现象与根因，右栏是修法与落点文件</text>
+
+    <rect x="40" y="92" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="114" font-size="12" font-weight="600" fill="#9F1239">评测永远停在 running</text>
+    <text x="56" y="133" font-size="10.5" fill="#F43F5E">读 jobs/status 子资源被 RBAC 拒</text>
+    <path d="M515,118 L545,118" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="92" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="114" font-size="12" font-weight="600" fill="#047857">改读 Job 主资源</text>
+    <text x="566" y="133" font-size="10.5" fill="#10B981">k8s_executor.py</text>
+
+    <rect x="40" y="152" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="174" font-size="12" font-weight="600" fill="#9F1239">建 ConfigMap 403</text>
+    <text x="56" y="193" font-size="10.5" fill="#F43F5E">Role 缺 configmaps list</text>
+    <path d="M515,178 L545,178" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="152" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="174" font-size="12" font-weight="600" fill="#047857">补 list，模板加断言测试</text>
+    <text x="566" y="193" font-size="10.5" fill="#10B981">swe-bench-service.yaml</text>
+
+    <rect x="40" y="212" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="234" font-size="12" font-weight="600" fill="#9F1239">探针 context deadline exceeded</text>
+    <text x="56" y="253" font-size="10.5" fill="#F43F5E">每连接 PRAGMA journal_mode 等写锁</text>
+    <path d="M515,238 L545,238" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="212" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="234" font-size="12" font-weight="600" fill="#047857">WAL 只设一次，探针有界</text>
+    <text x="566" y="253" font-size="10.5" fill="#10B981">store.py · app.py</text>
+
+    <rect x="40" y="272" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="294" font-size="12" font-weight="600" fill="#9F1239">模型请求 404</text>
+    <text x="56" y="313" font-size="10.5" fill="#F43F5E">upstream 末尾 /v1 被拼成 /v1/v1</text>
+    <path d="M515,298 L545,298" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="272" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="294" font-size="12" font-weight="600" fill="#047857">规范化 upstream base</text>
+    <text x="566" y="313" font-size="10.5" fill="#10B981">embedded_proxy.py</text>
+
+    <rect x="40" y="332" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="354" font-size="12" font-weight="600" fill="#9F1239">错误率虚高</text>
+    <text x="56" y="373" font-size="10.5" fill="#F43F5E">正常关闭的流被记成 client_disconnected</text>
+    <path d="M515,358 L545,358" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="332" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="354" font-size="12" font-weight="600" fill="#047857">识别 finish_reason 后按完成记</text>
+    <text x="566" y="373" font-size="10.5" fill="#10B981">perf_proxy/app.py</text>
+
+    <rect x="40" y="392" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="414" font-size="12" font-weight="600" fill="#9F1239">日志刷 Provider List</text>
+    <text x="56" y="433" font-size="10.5" fill="#F43F5E">litellm provider miss 时 print 横幅</text>
+    <path d="M515,418 L545,418" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="392" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="414" font-size="12" font-weight="600" fill="#047857">suppress_debug_info = True</text>
+    <text x="566" y="433" font-size="10.5" fill="#10B981">streaming_model.py</text>
+
+    <rect x="40" y="452" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="474" font-size="12" font-weight="600" fill="#9F1239">残留 swe-rollout-* Pod</text>
+    <text x="56" y="493" font-size="10.5" fill="#F43F5E">无 ownerReference，DELETE 失败无补偿</text>
+    <path d="M515,478 L545,478" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="452" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="474" font-size="12" font-weight="600" fill="#047857">TTL GC，启动时 sweep</text>
+    <text x="566" y="493" font-size="10.5" fill="#10B981">rollout.py</text>
+
+    <rect x="40" y="512" width="470" height="52" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="56" y="534" font-size="12" font-weight="600" fill="#9F1239">报告链接点了没反应</text>
+    <text x="56" y="553" font-size="10.5" fill="#F43F5E">iframe srcDoc 相对链接无 base</text>
+    <path d="M515,538 L545,538" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a5)"/>
+    <rect x="550" y="512" width="410" height="52" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="566" y="534" font-size="12" font-weight="600" fill="#047857">服务端改写成签名链接</text>
+    <text x="566" y="553" font-size="10.5" fill="#10B981">artifacts.go</text>
+  </g>
+</svg>

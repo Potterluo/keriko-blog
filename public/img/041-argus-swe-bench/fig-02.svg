@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="三条裸方案各自的失败点与对应解法">
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="440" fill="#F8FAFC"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="40" y="42" font-size="15" font-weight="600" fill="#0F172A">三条裸路各自撞在哪里</text>
+    <text x="40" y="66" font-size="11" fill="#64748B">左边是试过的方案，中间是撞上的失败，右边是解法和落点</text>
+
+    <rect x="40" y="100" width="200" height="80" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="140" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">每实例一个 Runner</text>
+    <text x="140" y="152" text-anchor="middle" font-size="10.5" fill="#0284C7">500 个注册定义，串行</text>
+    <path d="M245,140 L265,140" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="270" y="100" width="330" height="80" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="435" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">单 Task 最多 200 个 runner</text>
+    <text x="435" y="152" text-anchor="middle" font-size="10.5" fill="#F43F5E">没有实例级状态、重试与汇总</text>
+    <path d="M605,140 L625,140" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="630" y="100" width="330" height="80" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="795" y="132" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">一个 Task 一个 Runner</text>
+    <text x="795" y="152" text-anchor="middle" font-size="10.5" fill="#10B981">实例状态放在服务里 · core.py</text>
+
+    <rect x="40" y="205" width="200" height="80" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="140" y="237" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">Runner 里跑 Docker</text>
+    <text x="140" y="257" text-anchor="middle" font-size="10.5" fill="#0284C7">DinD 或 rootless Podman</text>
+    <path d="M245,245 L265,245" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="270" y="205" width="330" height="80" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="435" y="237" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">restricted 拒绝 privileged</text>
+    <text x="435" y="257" text-anchor="middle" font-size="10.5" fill="#F43F5E">rootless 无法 re-exec，newuidmap 被禁</text>
+    <path d="M605,245 L625,245" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="630" y="205" width="330" height="80" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="795" y="237" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">K8s 每实例一个 Pod</text>
+    <text x="795" y="257" text-anchor="middle" font-size="10.5" fill="#10B981">镜像跟实例走 · k8s_executor.py</text>
+
+    <rect x="40" y="310" width="200" height="80" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="140" y="342" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">给 Runner 发 K8s 凭据</text>
+    <text x="140" y="362" text-anchor="middle" font-size="10.5" fill="#0284C7">Runner 自己建 Pod</text>
+    <path d="M245,350 L265,350" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="270" y="310" width="330" height="80" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="435" y="342" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">模型补丁是不可信代码</text>
+    <text x="435" y="362" text-anchor="middle" font-size="10.5" fill="#F43F5E">却拿到控制面权限</text>
+    <path d="M605,350 L625,350" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a2)"/>
+    <rect x="630" y="310" width="330" height="80" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="795" y="342" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">服务独占 K8s API</text>
+    <text x="795" y="362" text-anchor="middle" font-size="10.5" fill="#10B981">Runner 只调 HTTP · rollout.py</text>
+
+    <text x="500" y="420" text-anchor="middle" font-size="10.5" fill="#64748B">执行单位是实例，管理单位是 Task，权限只给服务</text>
+  </g>
+</svg>

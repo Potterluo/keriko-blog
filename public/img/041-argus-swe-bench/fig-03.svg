@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="四层调用关系">
+  <defs>
+    <marker id="a3" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#F8FAFC"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif">
+    <text x="40" y="38" font-size="15" font-weight="600" fill="#0F172A">四层调用，自上而下</text>
+    <text x="40" y="60" font-size="11" fill="#64748B">箭头是调用方向；K8s API 只出现在服务层</text>
+
+    <rect x="40" y="84" width="920" height="90" rx="14" fill="none" stroke="#6366F1" stroke-dasharray="4 4"/>
+    <text x="56" y="106" font-size="10.5" font-weight="600" fill="#6366F1">平台层 · Argus 控制面</text>
+    <rect x="60" y="118" width="280" height="44" rx="10" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="200" y="137" text-anchor="middle" font-size="12" font-weight="600" fill="#312E81">Task 编排</text>
+    <text x="200" y="154" text-anchor="middle" font-size="10.5" fill="#6366F1">提交 · 冻结 · 重试</text>
+    <rect x="360" y="118" width="280" height="44" rx="10" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="500" y="137" text-anchor="middle" font-size="12" font-weight="600" fill="#312E81">Runner Job</text>
+    <text x="500" y="154" text-anchor="middle" font-size="10.5" fill="#6366F1">一个 runner 一条执行记录</text>
+    <rect x="660" y="118" width="280" height="44" rx="10" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="800" y="137" text-anchor="middle" font-size="12" font-weight="600" fill="#312E81">产物归档</text>
+    <text x="800" y="154" text-anchor="middle" font-size="10.5" fill="#6366F1">result.json · raw/ · 报告预览</text>
+    <path d="M500,178 L500,196" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="40" y="200" width="920" height="90" rx="14" fill="none" stroke="#0284C7" stroke-dasharray="4 4"/>
+    <text x="56" y="222" font-size="10.5" font-weight="600" fill="#0284C7">Runner 层 · 无集群权限</text>
+    <rect x="60" y="234" width="280" height="44" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="200" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">mini-swe-agent 解题</text>
+    <text x="200" y="270" text-anchor="middle" font-size="10.5" fill="#0284C7">逐实例 · 串行</text>
+    <rect x="360" y="234" width="280" height="44" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="500" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">评测客户端</text>
+    <text x="500" y="270" text-anchor="middle" font-size="10.5" fill="#0284C7">轮询 · 日志流</text>
+    <rect x="660" y="234" width="280" height="44" rx="10" fill="#E0F2FE" stroke="#0284C7"/>
+    <text x="800" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#0369A1">内嵌性能代理</text>
+    <text x="800" y="270" text-anchor="middle" font-size="10.5" fill="#0284C7">TTFT · TPOT · tokens</text>
+    <path d="M500,294 L500,312" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="40" y="316" width="920" height="90" rx="14" fill="none" stroke="#F43F5E" stroke-dasharray="4 4"/>
+    <text x="56" y="338" font-size="10.5" font-weight="600" fill="#F43F5E">服务层 · swe-bench-service · 唯一持有 K8s API</text>
+    <rect x="60" y="350" width="280" height="44" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="200" y="369" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">rollout / evaluations API</text>
+    <text x="200" y="386" text-anchor="middle" font-size="10.5" fill="#F43F5E">Bearer 鉴权 · 幂等键</text>
+    <rect x="360" y="350" width="280" height="44" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="500" y="369" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">调度 · 判分 · GC</text>
+    <text x="500" y="386" text-anchor="middle" font-size="10.5" fill="#F43F5E">官方 harness 在服务侧判分</text>
+    <rect x="660" y="350" width="280" height="44" rx="10" fill="#FFF1F2" stroke="#F43F5E"/>
+    <text x="800" y="369" text-anchor="middle" font-size="12" font-weight="600" fill="#9F1239">SQLite 状态 · /metrics</text>
+    <text x="800" y="386" text-anchor="middle" font-size="10.5" fill="#F43F5E">实例级状态与重试</text>
+    <path d="M500,410 L500,428" stroke="#64748B" stroke-width="1.2" fill="none" marker-end="url(#a3)"/>
+
+    <rect x="40" y="432" width="920" height="90" rx="14" fill="none" stroke="#10B981" stroke-dasharray="4 4"/>
+    <text x="56" y="454" font-size="10.5" font-weight="600" fill="#10B981">执行层 · argus-swe · 不挂 SA token</text>
+    <rect x="60" y="466" width="280" height="44" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="200" y="485" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">rollout Pod</text>
+    <text x="200" y="502" text-anchor="middle" font-size="10.5" fill="#10B981">实例镜像 · /testbed · pods/exec</text>
+    <rect x="360" y="466" width="280" height="44" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="500" y="485" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">eval Job</text>
+    <text x="500" y="502" text-anchor="middle" font-size="10.5" fill="#10B981">ConfigMap bundle · 官方测试</text>
+    <rect x="660" y="466" width="280" height="44" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="800" y="485" text-anchor="middle" font-size="12" font-weight="600" fill="#047857">隔离</text>
+    <text x="800" y="502" text-anchor="middle" font-size="10.5" fill="#10B981">无 Secret · 默认拒绝出站</text>
+  </g>
+</svg>
