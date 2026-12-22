@@ -13,7 +13,7 @@ draft: false
 featured: true
 ---
 
-SWE-bench Verified 有 500 道题，每道题一个预构建镜像，压缩层加起来约 621 GiB。Argus 的 Runner 是另一套模型：一个注册镜像、一个 Job、一个 Pod，单个 Task 最多 200 个 runner 且严格串行。
+SWE-bench Verified 有 500 道题，每道题一个预构建镜像。官方那套镜像的压缩层合计约 621 GiB，我们实际用的压缩镜像集下载只要 5 GB，落盘约 12 GB。Argus 的 Runner 是另一套模型：一个注册镜像、一个 Job、一个 Pod，单个 Task 最多 200 个 runner 且严格串行。
 
 把链路搭通只花了一半时间。另一半花在真实集群暴露出来的一串问题上：权限少一个 verb、一次 SQLite 锁等待、一个第三方 SDK 的调试横幅，都会让一批实例静默变成 infra failure。
 
@@ -47,14 +47,15 @@ Runner 在一次执行里做三件事。
 
 - 上游源码：SWE-bench 仓库固定快照 `02e7a74ffd0b707aab73d203fe87bdc7c76afc8e`（v5.0.2）的 `swebench/harness/run_evaluation.py` 与 `docs/reference/harness.md`。
 - 数据集：`SWE-bench/SWE-bench_Verified`，revision `78f471bf655a3137b2e8a75af1501690ec009ec3`，500 行，parquet 6,304,616 字节。
-- 镜像站实测（2026-12-21）：500 个实例镜像里读到 488 个 manifest，12 个被限流；压缩层中位 1.16 GB，合计 606.3 GiB，按均值外推到 500 个约 621 GiB。
+- 官方 `swebench/` 实例镜像在镜像站的实测（2026-12-21）：500 个实例镜像里读到 488 个 manifest，12 个被限流；压缩层中位 1.16 GB，合计 606.3 GiB，按均值外推到 500 个约 621 GiB。
+- 实例镜像来源：LogicStar 的 [SWE-Bench-Verified-Compressed](https://huggingface.co/LogicStar/SWE-Bench-Verified-Compressed)。上游 README 写的口径是 5 GiB 传输、31 GiB 存储，官方镜像是约 100 GiB 传输、206 GiB 存储；镜像名沿用 `sweb.eval.x86_64.<repo>_1776_<instance>`，仓库名换成 `logicstar/`。我们环境实测下载约 5 GB、落盘约 12 GB，和 README 的 31 GiB 差在哪里没有核对。
 - Argus 侧：`docs/research/` 下三份调研（可行性、服务设计、性能代理），`docs/runbook/release-0.18.0.md` 到 `release-0.19.5.md`，以及 issue #415 到 #427。
 - 本机探针：kind 7 节点 v1.33.1，Podman 6.2.1。
 
 没有复现的部分单独写清楚。
 
-- 真实 Verified 500 题与官方 harness 的逐实例等价性没有验收。
-- 公开镜像站匿名拉取实例镜像被限流，真实实例镜像要走内网镜像仓。
+- 真实 Verified 500 题与官方 harness 的逐实例等价性没有验收，压缩镜像集和官方镜像的逐实例差异也没有单独比对。
+- 公开镜像站匿名拉取官方实例镜像被限流，实例镜像要走内网镜像仓。
 - 真实内网只验证了单实例任务和并发任务，500 实例全量跑停在解题阶段。
 
 ## 三、场景：三条裸路各自撞在哪里
@@ -168,7 +169,7 @@ Runner 在一次执行里做三件事。
 
 判分在服务侧做，不在实例容器里。被测代码不可信，不能让它决定自己是否 resolved。
 
-实例镜像的仓库前缀由服务统一改写成内网镜像仓，Runner 只传一个可选的前缀参数。
+实例镜像的仓库前缀由服务统一改写成内网镜像仓，Runner 只传一个可选的前缀参数。压缩镜像集的命名规则与官方一致，只换了仓库名，前缀重写不用改。
 
 Runner 镜像的构建上下文改成仓库根目录，把性能代理的包打进去。
 
@@ -222,7 +223,7 @@ PR #428 的 CI 耗时取自 Actions 的 run 记录。
 
 ### 成本
 
-本地 kind 那次真实模型运行记录了 17 次模型请求。真实内网的三次任务和 500 实例全量跑的请求数与费用没有记录，这里不估算。存储上最大的一项是 500 个实例镜像，压缩体积约 621 GiB，需要单独同步到内网镜像仓。
+本地 kind 那次真实模型运行记录了 17 次模型请求。真实内网的三次任务和 500 实例全量跑的请求数与费用没有记录，这里不估算。存储上最大的一项是实例镜像：官方那套压缩层约 621 GiB，我们用的压缩镜像集下载约 5 GB、落盘约 12 GB，存储占用小了一个数量级以上，同步到内网镜像仓的成本可以接受。
 
 ## 八、复盘：几个共同的错误假设
 
