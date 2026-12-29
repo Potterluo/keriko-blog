@@ -4,10 +4,7 @@ export const aboutConfig = {
   hero: {
     eyebrow: "ABOUT KERIKO",
     title: "你好，我是 Keriko。",
-    description: [
-      "LLM 基础设施工程师，现于北京的中科院大学（UCAS）学习和工作。",
-      "这里记录技术探索、开源旅程和偶尔的发呆。",
-    ],
+    description: ["LLM 基础设施工程师。", "这里记录技术探索、开源旅程和偶尔的发呆。"],
   },
   // 联系方式图标来自 Iconify：https://icon-sets.iconify.design/。
   // `icon` 使用“图标集前缀:图标名称”；使用新的图标集前缀时，需要安装对应的 @iconify-json/<prefix> 包。
