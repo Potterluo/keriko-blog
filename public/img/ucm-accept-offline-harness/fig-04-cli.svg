@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <style>
+    .mono { font-family: 'Cascadia Code','SF Mono','Consolas','PingFang SC','Microsoft YaHei',monospace; font-size: 12.5px; }
+    .hdr { font-family: 'PingFang SC','Microsoft YaHei',sans-serif; font-size: 12px; fill: #94A3B8; font-weight: 600; }
+  </style>
+  <rect width="1000" height="500" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <!-- macOS-style titlebar -->
+  <rect width="1000" height="34" rx="12" fill="#161B22"/>
+  <rect y="22" width="1000" height="12" fill="#161B22"/>
+  <circle cx="22" cy="17" r="5.5" fill="#FF5F56"/>
+  <circle cx="40" cy="17" r="5.5" fill="#FFBD2E"/>
+  <circle cx="58" cy="17" r="5.5" fill="#27C93F"/>
+  <text x="500" y="21" text-anchor="middle" class="hdr">ucm-accept --assistant — 实机 CLI 排障助手（rich 渲染）</text>
+
+  <!-- Rich header panel -->
+  <rect x="22" y="48" width="956" height="74" rx="6" fill="#0D1117" stroke="#3B82F6" stroke-width="1.2"/>
+  <rect x="380" y="40" width="240" height="16" fill="#0D1117"/>
+  <text x="500" y="52" text-anchor="middle" class="mono" fill="#E6EDF3" font-weight="700">UCM 现网 AI 排障助手 (CLI)</text>
+  <text x="36" y="72" class="mono" fill="#E6EDF3">端点：https://.../v1   模型：<tspan fill="#3FB950">volcengine/deepseek-v4.1-flash</tspan></text>
+  <text x="36" y="92" class="mono" fill="#E6EDF3">权限：只读安全模式（Bash 默认关闭）   工具：11/12</text>
+  <text x="36" y="111" class="mono" fill="#8B949E">命令：/help 帮助  /new 新对话  /doctor 巡检  /probe 测连通  /tools 工具  /bash on|off  /export  /exit</text>
+
+  <!-- Prompt & Tool Trace -->
+  <text x="24" y="148" class="mono" fill="#58A6FF">排障&gt; <tspan fill="#E6EDF3">请用一句话列出你当前可用的诊断工具，并检查 outputs 目录是否可写</tspan></text>
+  <text x="24" y="170" class="mono" fill="#C9D1D9">我先检查存储与挂载情况。</text>
+  <text x="36" y="190" class="mono" fill="#8B949E">⏳ [工具 #1] 正在执行 <tspan fill="#58A6FF">check_storage_mounts</tspan> ...</text>
+  <text x="36" y="210" class="mono" fill="#3FB950">✓ <tspan fill="#E6EDF3" font-weight="700">check_storage_mounts</tspan> <tspan fill="#8B949E">(53.9ms)</tspan></text>
+
+  <!-- Answer -->
+  <text x="24" y="240" class="mono" fill="#E6EDF3" font-weight="700">可用诊断工具：</text>
+  <text x="24" y="260" class="mono" fill="#C9D1D9">check_network_connectivity · check_storage_mounts · run_doctor · read_recent_logs · read_file</text>
+  <text x="24" y="278" class="mono" fill="#C9D1D9">export_diag_note · configure_acceptance · run_acceptance_test · read_acceptance_report · vdbench×2</text>
+
+  <text x="24" y="306" class="mono" fill="#3FB950" font-weight="700">outputs 目录可写性：✅ 可写</text>
+
+  <!-- Rich Table -->
+  <rect x="24" y="318" width="952" height="122" rx="4" fill="#161B22" stroke="#30363D"/>
+  <line x1="24" y1="346" x2="976" y2="346" stroke="#30363D"/>
+  <line x1="220" y1="318" x2="220" y2="440" stroke="#30363D"/>
+  <text x="38" y="337" class="mono" fill="#79C0FF" font-weight="700">项目</text>
+  <text x="234" y="337" class="mono" fill="#79C0FF" font-weight="700">实测结果</text>
+
+  <text x="38" y="368" class="mono" fill="#C9D1D9">输出目录</text>
+  <text x="234" y="368" class="mono" fill="#E6EDF3">D:\Vibe_Workspace\ucm-accept\outputs</text>
+  <text x="38" y="392" class="mono" fill="#C9D1D9">可写状态</text>
+  <text x="234" y="392" class="mono" fill="#3FB950">true（可写）</text>
+  <text x="38" y="416" class="mono" fill="#C9D1D9">磁盘剩余</text>
+  <text x="234" y="416" class="mono" fill="#E6EDF3">274.89 GB 可用 / 共 585.94 GB（已用 311.05 GB）</text>
+  <text x="38" y="434" class="mono" fill="#C9D1D9">运行平台</text>
+  <text x="234" y="434" class="mono" fill="#8B949E">Windows-10-10.0.26300-SP0</text>
+
+  <text x="24" y="472" class="mono" fill="#58A6FF">排障&gt; <tspan fill="#3FB950">/probe</tspan></text>
+  <text x="24" y="490" class="mono" fill="#3FB950">✓ 服务连通（volcengine/deepseek-v4.1-flash） (458.5ms) · 工具调用可用</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .t { font-family: 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif; }
+      .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 11px; fill: #64748B; }
+      .node-title { font-size: 13px; font-weight: 600; fill: #0F172A; }
+      .node-desc { font-size: 11px; fill: #475569; }
+      .tag { font-size: 10.5px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="430" fill="#F8FAFC" rx="12"/>
+  <text x="40" y="38" class="t title">现网硬约束到双轨架构的映射关系</text>
+  <text x="40" y="56" class="t sub">左侧为客户离线机房里撞出的四个失败点，右侧为对应的双轨解法与仓库落点</text>
+
+  <!-- Left column: Problems -->
+  <rect x="40" y="76" width="380" height="314" rx="10" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5"/>
+  <text x="58" y="100" class="t tag" fill="#F43F5E">现网撞出的 4 个硬约束</text>
+
+  <rect x="56" y="114" width="348" height="58" rx="10" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="72" y="136" class="t node-title">1. 安全审计与压测指标污染</text>
+  <text x="72" y="156" class="t node-desc">默认开放 bash 易被审计拦截；同端点并发对话污染 TTFT 与命中率</text>
+
+  <rect x="56" y="182" width="348" height="58" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="72" y="204" class="t node-title">2. 五端交付形态与 Node 运行时冲突</text>
+  <text x="72" y="224" class="t node-desc">Windows exe / deb / rpm / wheelhouse 为纯 Python，内嵌 Node 成本高</text>
+
+  <rect x="56" y="250" width="348" height="58" rx="10" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="72" y="272" class="t node-title">3. 推理服务能力参差不齐</text>
+  <text x="72" y="292" class="t node-desc">很多现网 vLLM 未开 auto-tool-choice；纯文本模型拒收 image_url</text>
+
+  <rect x="56" y="318" width="348" height="58" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="72" y="340" class="t node-title">4. 容器视野与深度排障需求并存</text>
+  <text x="72" y="360" class="t node-desc">标准版要克制只读，但现场仍需网络抓包、SSH、vdbench 压测与重工具</text>
+
+  <!-- Arrows -->
+  <line x1="420" y1="143" x2="490" y2="143" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="420" y1="211" x2="490" y2="211" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="420" y1="279" x2="490" y2="279" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="420" y1="347" x2="490" y2="347" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Right column: Dual-track Solution -->
+  <rect x="498" y="76" width="462" height="202" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <text x="516" y="100" class="t tag" fill="#0284C7">轨道一：主工具内置纯 Python 分层 Harness（全形态通吃）</text>
+
+  <rect x="514" y="114" width="430" height="44" rx="10" fill="#F0F9FF" stroke="#7DD3FC"/>
+  <text x="530" y="133" class="t node-title">默认只读 + 同端点自动阻塞 + run_bash 手动开启</text>
+  <text x="530" y="149" class="t node-desc">落点：ucm_accept/harness/tools.py · loop.py</text>
+
+  <rect x="514" y="166" width="430" height="44" rx="10" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="530" y="185" class="t node-title">零新增运行时：FastAPI 流式抽屉 + rich 增强 CLI</text>
+  <text x="530" y="201" class="t node-desc">落点：ucm_accept/webapp.py · cli.py · resources/web/index.html</text>
+
+  <rect x="514" y="218" width="430" height="48" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="530" y="238" class="t node-title">Tool Calling 400 自动切环境快照单轮问答 + 视觉错误友好提示</text>
+  <text x="530" y="255" class="t node-desc">落点：ucm_accept/harness/loop.py · engine/chat.py</text>
+
+  <!-- Track 2 -->
+  <rect x="498" y="292" width="462" height="98" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="516" y="315" class="t tag" fill="#10B981">轨道二：Docker 镜像默认内置 pi / pi-web + vdbench + 排障工具箱</text>
+
+  <rect x="514" y="328" width="430" height="50" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="530" y="348" class="t node-title">WITH_PI=1 + WITH_VDBENCH=1（amd64/arm64 原生构建，默认静默）</text>
+  <text x="530" y="366" class="t node-desc">落点：Dockerfile · packaging/entrypoint.sh · packaging/pi-skills/</text>
+</svg>

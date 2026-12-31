@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .t { font-family: 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif; }
+      .title { font-size: 15px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 11px; fill: #64748B; }
+      .ltitle { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .ldesc { font-size: 11px; fill: #475569; }
+      .chip { font-size: 10.5px; font-weight: 600; fill: #1E293B; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="470" fill="#F8FAFC" rx="12"/>
+  <text x="40" y="36" class="t title">纯 Python 排障 Harness 五层架构（ucm_accept/harness/）</text>
+  <text x="40" y="54" class="t sub">依赖方向严格自上而下，每一层对应独立文件，可单测、可降级、零外部 CDN 与运行时依赖</text>
+
+  <!-- Layer 5: Interface -->
+  <rect x="40" y="70" width="920" height="62" rx="10" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="58" y="94" class="t ltitle">L5 交互与可观测层（webapp.py · cli.py · index.html）</text>
+  <text x="58" y="114" class="t ldesc">Web 宽屏抽屉（60fps rAF 打字机 · 离线 Markdown/语法高亮 · 侧边设置与连通探测 · 会话持久化）｜ CLI rich 流式 REPL（/new /tools /bash /probe）</text>
+
+  <line x1="500" y1="132" x2="500" y2="152" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Layer 4: Loop & Guardrails -->
+  <rect x="40" y="154" width="920" height="72" rx="10" fill="#F0F9FF" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="58" y="178" class="t ltitle">L4 核心循环与护栏层（loop.py · engine/chat.py）</text>
+  <text x="58" y="198" class="t ldesc">OpenAI SSE 流式 chat_stream() · 最大步数预算（8 步）· 连续 3 次报错熔断 · 压测同端点干扰检测 · Tool Calling 400 自动切快照降级 · 纯文本视觉报错提示</text>
+  <text x="58" y="216" class="t ldesc">事件流：warning → tool_start → tool_done → delta → done（Web SSE 与 CLI 回调共用同一套事件协议）</text>
+
+  <line x1="500" y1="226" x2="500" y2="246" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Layer 3: Context -->
+  <rect x="40" y="248" width="920" height="60" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+  <text x="58" y="272" class="t ltitle">L3 上下文与记忆层（context.py）</text>
+  <text x="58" y="292" class="t ldesc">UCM 现网排障 SOP 提示词 · 平面长期备忘 outputs/diagnostics/MEMORY.md · 密钥正则脱敏（api_key/Bearer/sk-）· 输出头尾截断与 24 条窗口压缩</text>
+
+  <line x1="500" y1="308" x2="500" y2="328" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Layer 2: Tools -->
+  <rect x="40" y="330" width="920" height="72" rx="10" fill="#FFFBEB" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="58" y="352" class="t ltitle">L2 工具调度层（tools.py · vdbench.py · 共 12 项工具）</text>
+  <rect x="58" y="362" width="286" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="70" y="380" class="t chip">只读诊断：network · storage · doctor · logs · read_file</text>
+  <rect x="354" y="362" width="322" height="28" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="366" y="380" class="t chip">闭环验收与压测：configure · run_test · report · vdbench×2</text>
+  <rect x="686" y="362" width="256" height="28" rx="6" fill="#FFF1F2" stroke="#FDA4AF"/>
+  <text x="698" y="380" class="t chip" fill="#BE123C">默认关闭：run_bash（手动开启 + 危险拦截）</text>
+
+  <line x1="500" y1="402" x2="500" y2="418" stroke="#64748B" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Layer 1: Types -->
+  <rect x="40" y="420" width="920" height="34" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="58" y="442" class="t ltitle">L1 类型协议层（types.py）：ToolSpec · ToolResult · ToolTrace · ImageAttachment · HarnessTurn</text>
+</svg>
